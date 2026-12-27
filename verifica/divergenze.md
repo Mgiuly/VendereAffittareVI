@@ -155,4 +155,30 @@ Da eseguire al passo 4, sui calcoli libero contro concordato.
   - Non dovuta con la cedolare.
   - Altrimenti **2%** del canone annuo, a carico di locatore e conduttore al 50%.
   - Base al 70% per il concordato nei comuni ad alta tensione abitativa.
-  - Il minimo (67 €) e l'imposta di bollo (16 € ogni 4 facciate o 100 righe) non sono ancora riscontrati sul testo AdE: da verificare prima della costruzione.
+  - **Minimo e bollo: verificati.** Scheda AdE «Registrazione di un nuovo contratto – Quanto si paga» (https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/quanto-si-paga-regime-ordinario-cittadini):
+    - registro al 2% del canone annuo;
+    - per la prima annualità **minimo 67 €**; con il pagamento anno per anno, le annualità successive possono essere inferiori a 67 €;
+    - base al 70% per il concordato nei comuni «ad elevata tensione abitativa»;
+    - **bollo 16 € ogni 4 facciate e comunque ogni 100 righe, per ogni copia**.
+
+    Con la cedolare non sono dovuti né registro né bollo.
+
+### D.5 Stato ATA ed emergenza dei 110 comuni (ricerca del 27/12/2026)
+
+- **Alta tensione abitativa, CIPE.** Delibera 87/2003, G.U. n. 40 del 18/02/2004, Allegato A, sezione Veneto (https://ricerca-delibere.programmazioneeconomica.gov.it/media/docs/2003/E030087allegato.pdf). Per la provincia di Vicenza: **Arzignano, Bassano del Grappa, Schio, Valdagno, Vicenza**. Tra i 110 comuni dell'Accordo provincia c'è il solo **Arzignano**.
+- **Emergenza nel quinquennio prima del 28/05/2014.**
+  - Lo stato di emergenza per l'alluvione del 31/10–02/11/2010 è stato deliberato dal Governo il 05/11/2010 (OPCM 3906 del 13/11/2010). L'Ordinanza del Commissario delegato **n. 4 del 24/11/2010, Allegato A** (https://www.regione.veneto.it/c/document_library/get_file?uuid=92dbcf65-7600-43b5-ab92-4d8ac0bf398a&groupId=2596146), elenca 121 comuni della provincia di Vicenza (numeri 162–282). La trascrizione, da lettura visiva della scansione, è in `verifica/dati/oc4-2010-vicenza.txt`.
+  - **Esito: tutti i 110 comuni dell'Accordo provincia compaiono nell'elenco**, direttamente o tramite i comuni che li hanno formati per fusione:
+    - Barbarano Mossano = Barbarano Vicentino + Mossano;
+    - Colceresa = Mason Vicentino + Molvena;
+    - Lusiana Conco = Lusiana + Conco;
+    - Valbrenta = Campolongo, Cismon, San Nazario, Valstagna;
+    - Val Liona = Grancona + San Germano dei Berici.
+
+    «Poiana Maggiore» nell'ordinanza corrisponde a Pojana Maggiore; «Fara Vincentino» è un refuso dell'ordinanza per Fara Vicentino.
+  - Criterio dell'Agenzia delle Entrate: per individuare i comuni fanno fede i provvedimenti dei commissari delegati (Risposta 470/2019, https://www.agenziaentrate.gov.it/portale/documents/20143/2138217/Risposta+n.+470+del+2019.pdf/51bca8c7-41cf-3642-bce5-b2978a1c72e2). Nella Risposta 160/2023 l'AdE conferma il 10% per un contratto stipulato nel 2021 in un comune con emergenza deliberata prima del 28/05/2014 (https://www.agenziaentrate.gov.it/portale/documents/20143/4913743/Risposta+n.+160_2023+(1).pdf/73f4f7b4-f476-205a-9c78-8b5e974f9453).
+  - **Cautela interpretativa.** Il DL 162/2019 ha riscritto il comma 2-bis riferendo il quinquennio all'entrata in vigore della «legge di conversione del presente decreto», cioè il 2020. Letto alla lettera, il periodo sarebbe 2015–2020 e l'alluvione del 2010 ne resterebbe fuori. L'AdE, nella risposta 160/2023, legge invece il quinquennio con riferimento al 28/05/2014. Le risposte a interpello non vincolano oltre il caso singolo.
+- **Gli sconti del 30% non seguono l'emergenza.**
+  - Lo stato di emergenza estende **solo l'aliquota del 10% della cedolare** (art. 9 c. 2-bis DL 47/2014).
+  - La riduzione del 30% del reddito IRPEF e la base del registro al 70% (art. 8 L. 431/1998) spettano solo nei comuni ad alta tensione abitativa (Guida affitti AdE; scheda AdE «Quanto si paga»).
+  - Nei comuni in emergenza non ATA, quindi, il 10% vale con la cedolare. Con il regime ordinario, invece, IRPEF e registro restano pieni.
