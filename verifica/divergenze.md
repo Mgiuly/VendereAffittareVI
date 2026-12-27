@@ -112,6 +112,17 @@ Da eseguire al passo 4, sui calcoli libero contro concordato.
 - Oltre al 2022 (1,069), esistono comunicazioni dei Comuni per la variazione aprile 2023–aprile 2024. Esempi: Comune di Longare, 26/06/2024; modulo del Comune di Marano Vicentino «con adeguamento ISTAT dal 23-04-2024».
 - I coefficienti 2023, 2024, 2025 e 2026 non sono ancora raccolti da fonte primaria. Da completare dopo la decisione su D.1.
 
+### D.1-bis Decisioni di Marco (27/12/2026, ore 9:56)
+
+- **Valdagno:** escluso dall'elenco della provincia, con la nota «comune con accordo territoriale proprio» (Accordo comunale del 12/04/2007, verifica di Muse). La sua comparsa in zona Arancione nell'intestazione del protocollo 2024 è un'**incongruenza di quell'elenco**, non una riclassificazione.
+- **Cartigliano e Sarcedo:** vale l'Accordo 2019 (Azzurra e Gialla). In pagina compare un'avvertenza sulla diversa intestazione del protocollo 2024.
+- **Città:** base 2019 dichiarata. Accanto è mostrato il valore con il coefficiente 1,14256, indicato come «dato osservato sul calcolatore del Comune, origine non documentata». Due regole sono registrate come ricavate dal calcolatore ufficiale del Comune: età 16–35 anni = 1 punto; classe di superficie scelta dopo il coefficiente correttivo.
+- **Comuni con accordo proprio, riscontro sui 110:**
+  - **Schio** (Accordo proprio del 18/09/2019): non compare nei 110 né nel calcolatore. Coerente.
+  - **Bassano del Grappa** (Accordo proprio): non compare nei 110 né nel calcolatore. Coerente.
+  - **Valdagno:** non compare nei 110. Coerente con l'esclusione.
+  - **Arzignano: compare nei 110** (Arancione, >10k). Il Comune di Arzignano pubblica tra i suoi documenti l'«ACCORDO TERRITORIALE 23.04.2019», cioè la data di deposito dell'Accordo provinciale (https://www.comune.arzignano.vi.it/home/amministrazione/documenti/Documento-116.html). L'Accordo provinciale dichiara che gli accordi precedenti sono «integralmente sostituiti». L'Accordo comunale di Arzignano del 18/05/2006, ancora scaricabile da UNIAT, risulta quindi superato. Arzignano **resta nel motore**. Il riscontro si basa sulla pagina del Comune e sulla clausola di sostituzione; il testo integrale non l'ho letto.
+
 ### D.4 Parametri fiscali
 
 - **IMU Vicenza 2026: verificata.** Il Prospetto delle aliquote IMU 2026 (delibera C.C. n. 135 del 22/12/2025) e la Guida IMU 2026 del Comune riportano:
@@ -122,4 +133,26 @@ Da eseguire al passo 4, sui calcoli libero contro concordato.
   - 0,48% per gli studenti.
 
   Il 2027 è da riverificare se il Comune approva aliquote nuove prima della pubblicazione.
-- **Ancora da verificare:** cedolare secca 10% e 21%, imposta di registro, plusvalenza al 26%. Una fonte secondaria (locaonline.it) segnala una possibile riduzione della cedolare concordato dal 2027 «non ancora legge». A ridosso del 31/12/2026, prima della pubblicazione, va verificata la legge di bilancio 2027 approvata.
+- **Cedolare secca: verificata, con un vincolo territoriale che cambia il motore.** Fonti: scheda Agenzia delle Entrate «Cedolare secca – Che cos'è» (https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/scheda-informativa-cedolare-secca) e Guida affitti AdE (https://www.agenziaentrate.gov.it/portale/documents/20143/3015794/GUIDA+AFFITTI+17+OTTOBRE+INTERNET+(1).pdf).
+  - 21% per tutti i contratti.
+  - **10% solo per i contratti concordati in comuni con carenze di disponibilità abitative (capoluoghi di provincia compresi, quindi Vicenza), nei comuni ad alta tensione abitativa individuati dal CIPE e nei comuni con stato di emergenza deliberato nei 5 anni precedenti il 28/05/2014** (art. 3 c. 2 D.Lgs. 23/2011; art. 9 c. 2-bis DL 47/2014). Per questi ultimi l'AdE rimanda ai provvedimenti dei commissari delegati (Interpello 470/2019).
+  - Negli altri comuni della provincia il concordato ha la riduzione IMU al 75%, ma la cedolare resta al 21%.
+  - Nei soli comuni ad alta tensione abitativa valgono anche la riduzione del 30% del reddito IRPEF (imponibile al 70% invece del 95%) e la base dell'imposta di registro al 70%.
+  - **Conseguenza: per la provincia serve, comune per comune, lo stato "alta tensione / emergenza 2009–2014".** Non è nei file dati. Delle province non capoluogo, una fonte secondaria cita per Vicenza i soli Arzignano, Bassano, Schio e Valdagno come comuni CIPE; tra i 110 ci sarebbe quindi solo Arzignano. L'elenco dei comuni in emergenza (per esempio l'alluvione del Veneto del 2010) non è verificato. **Stop.**
+- **Legge di bilancio 2027: non ancora definitiva.** La Camera ha approvato il 22/12/2026; l'approvazione definitiva del Senato è attesa entro il 30/12. Testo in esame (dossier Senato, https://www.senato.it/service/PDF/PDFServer/BGT/1533374.pdf; MEF, https://www.mef.gov.it/focus/Principali-misure-della-manovra-2027/):
+  - nuovo art. 360-quinquies del TUIR: cedolare al **5%** per i contratti concordati **stipulati nel 2027**, sui canoni dal 2027 al 2031 e sul primo rinnovo entro quella data;
+  - **1%** se il conduttore ha meno di 36 anni alla stipula;
+  - esclusi proroghe e rinnovi di contratti esistenti.
+
+  Diverse fonti giornalistiche limitano la misura ai comuni ad alta tensione abitativa; va confermato sul testo pubblicato in Gazzetta. **Stop** fino alla pubblicazione: il motore dovrà distinguere la data di stipula e l'età del conduttore.
+- **Riordino del TUIR:** dal 01/01/2027 è in vigore il D.Lgs. 19/06/2026 n. 117 (nuovo Testo unico imposte sui redditi). Le norme citate cambiano numero: plusvalenze all'art. 76 e all'art. 244, cedolare all'art. 206. Il README citerà i nuovi articoli, con il riferimento ai vecchi.
+- **Plusvalenza: verificata.** Art. 244 D.Lgs. 117/2026 (ex art. 1 c. 496 L. 266/2005), Normattiva vigente dal 01/01/2027 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art244!vig=2027-01-01); scheda AdE (https://www.agenziaentrate.gov.it/portale/web/guest/schede/pagamenti/tassazioneplusvalenze/cosa-tassazione-plusvalenze-immobiliari).
+  - Imposta sostitutiva **26%** su richiesta al notaio, in alternativa all'IRPEF, per gli immobili acquistati o costruiti da non più di 5 anni.
+  - Per le donazioni il quinquennio decorre dall'acquisto del donante.
+  - **Esclusi** gli immobili acquisiti per successione e le unità adibite ad abitazione principale del cedente o dei familiari per la maggior parte del periodo.
+  - Regime a parte per gli immobili con Superbonus (art. 76 c. 1 lett. c): da segnalare in pagina come caso escluso dal modulo.
+- **Imposta di registro: verificata in parte** (Guida affitti AdE).
+  - Non dovuta con la cedolare.
+  - Altrimenti **2%** del canone annuo, a carico di locatore e conduttore al 50%.
+  - Base al 70% per il concordato nei comuni ad alta tensione abitativa.
+  - Il minimo (67 €) e l'imposta di bollo (16 € ogni 4 facciate o 100 righe) non sono ancora riscontrati sul testo AdE: da verificare prima della costruzione.
