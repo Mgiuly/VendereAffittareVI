@@ -174,7 +174,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     <div class="field">
       <label for="eta">Anno di costruzione o ristrutturazione integrale</label>
       <select id="eta"><option value="0-15">Da 0 a 15 anni (2 punti)</option><option value="16-35">Da 16 a 35 anni (1 punto)</option><option value="oltre35" selected>Oltre 35 anni (0 punti)</option></select>
-      <span class="hint" id="h-eta" hidden>16–35 anni: punto illeggibile sulla scansione dell’Accordo città, confermato a 1 dal calcolatore ufficiale del Comune di Vicenza.</span>
+      <span class="hint" id="h-eta" hidden>16–35 anni = 1 punto: stampato nell’Allegato 2 (p. 15) dell’Accordo provincia; nella scansione dell’Accordo città il numero non si legge, e il calcolatore ufficiale del Comune di Vicenza conferma 1.</span>
     </div>
     <div class="field">
       <span class="choices-label" id="l-acc">Accessori e servizi in dotazione</span>
@@ -350,11 +350,12 @@ var DATI = {
     esclusi: 'Vicenza (Accordo proprio), Bassano del Grappa, Schio e Valdagno (Accordi territoriali propri) non sono tra i 110 comuni dell\u2019Accordo provincia.'
   },
 
-  // Allegato 3 città (p. 55) e Allegato 2 provincia (schema identico nel calcolatore CanoneConcordatoVI; p. 15 del PDF provincia non trascritta)
+  // Allegato 3 città (p. 55) e Allegato 2 provincia (p. 15, trascrizione dati-punteggi-provincia-p15.md): schemi identici in ogni voce
   punteggio: {
     tipologia: { casa: 3, fino14: 2, oltre14: 1 },
     eta: { '0-15': 2, '16-35': 1, 'oltre35': 0 },
-    etaNota: 'Età 16–35 anni = 1 punto: valore illeggibile sulla scansione della città, confermato dal calcolatore ufficiale del Comune di Vicenza (prova del 27/12/2026).',
+    etaNota: 'Età 16–35 anni = 1 punto: stampato e leggibile nell\u2019Allegato 2, p. 15, Accordo provincia; illeggibile sulla scansione della città, dove il valore è confermato dal calcolatore ufficiale del Comune di Vicenza (prova del 27/12/2026).',
+    fonte: 'Città: Allegato 3, p. 55, Accordo Comune di Vicenza. Provincia: Allegato 2, p. 15, Accordo provincia (schema identico).',
     accessori: [[10,5],[7,4],[4,3],[2,2],[1,1],[0,0]],
     soglie: { superiore: 6, medio: 3 }
   },
@@ -733,6 +734,7 @@ var Motore = (function () {
       'Cedolare: ' + D.fisco.cedolareFonte + ' ' + (q.area === 'provincia' && !st.ata ? D.emergenzaFonte : D.ataFonte),
       'Registro: ' + D.fisco.registroFonte + ' Bollo (16 € ogni 4 facciate, per copia) a carico del conduttore salvo patto diverso: non conteggiato.',
       'IMU: base rendita × 1,05 × 160. ' + (q.area === 'citta' ? D.fisco.imuVicenza.fonte : 'Aliquote inserite dall’utente.') + ' Riduzione al 75% per il concordato (art. 1 c. 760 L. 160/2019).',
+      'Subfascia: ' + D.punteggio.fonte,
       'Plusvalenza: ' + D.fisco.plusvalenzaFonte,
       'IRPEF: aliquota marginale indicata dall’utente, applicata al reddito (95% del canone, ridotto di un ulteriore 30% solo per il concordato nei comuni ad alta tensione abitativa) o alla rendita rivalutata, se maggiore.',
       D.fisco.regime2027.nota + ' Le aliquote del 5% e dell’1% non sono applicate.',

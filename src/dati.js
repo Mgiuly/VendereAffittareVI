@@ -56,11 +56,12 @@ var DATI = {
     esclusi: 'Vicenza (Accordo proprio), Bassano del Grappa, Schio e Valdagno (Accordi territoriali propri) non sono tra i 110 comuni dell\u2019Accordo provincia.'
   },
 
-  // Allegato 3 città (p. 55) e Allegato 2 provincia (schema identico nel calcolatore CanoneConcordatoVI; p. 15 del PDF provincia non trascritta)
+  // Allegato 3 città (p. 55) e Allegato 2 provincia (p. 15, trascrizione dati-punteggi-provincia-p15.md): schemi identici in ogni voce
   punteggio: {
     tipologia: { casa: 3, fino14: 2, oltre14: 1 },
     eta: { '0-15': 2, '16-35': 1, 'oltre35': 0 },
-    etaNota: 'Età 16–35 anni = 1 punto: valore illeggibile sulla scansione della città, confermato dal calcolatore ufficiale del Comune di Vicenza (prova del 27/12/2026).',
+    etaNota: 'Età 16–35 anni = 1 punto: stampato e leggibile nell\u2019Allegato 2, p. 15, Accordo provincia; illeggibile sulla scansione della città, dove il valore è confermato dal calcolatore ufficiale del Comune di Vicenza (prova del 27/12/2026).',
+    fonte: 'Città: Allegato 3, p. 55, Accordo Comune di Vicenza. Provincia: Allegato 2, p. 15, Accordo provincia (schema identico).',
     accessori: [[10,5],[7,4],[4,3],[2,2],[1,1],[0,0]],
     soglie: { superiore: 6, medio: 3 }
   },

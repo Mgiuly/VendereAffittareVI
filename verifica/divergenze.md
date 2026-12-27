@@ -62,7 +62,7 @@ La concordanza conferma la trascrizione. Non conferma la vigenza: restano fuori 
 
 - Vigenza: mancano gli aggiornamenti ISTAT annui (massimo 75%, Titolo A punto 4) e il protocollo 2024.
 - Zonizzazione: l'All. 1.b non è trascritto, quindi la zona resta una scelta dell'utente con avvertenza.
-- All. 3, età 16–35 anni: il punteggio è incerto. Il calcolatore della provincia usa 1 punto, ma quel valore viene dall'Accordo della provincia e non vale come riscontro per la città.
+- All. 3, età 16–35 anni: chiuso. Vale 1 punto, confermato dal calcolatore del Comune e dalla fonte stampata della provincia (All. 2, p. 15, schema identico).
 
 ## C. Riscontro aggiuntivo `ConvenienzaConcordato` (passo 4)
 
@@ -81,7 +81,9 @@ Fonte: `Mgiuly/ConvenienzaConcordato`, file `Concordato vs Libero.html`. Ne ho l
 ## E. Scelte di calcolo del passo 4 da segnalare
 
 1. **Coefficiente 1,10/1,20 sulla sola calpestabile.** Il testo (Titolo A, punto 7, città e provincia) lo applica solo alla lettera a). `CanoneConcordatoVI` lo applica invece all'intera superficie convenzionale, accessori compresi: `fasciaMinMq * coeffArea * superficieUtile`. È una divergenza: il Progetto 2 segue il testo. Esempio: 50 mq calpestabili + garage di 20 mq. Testo: 50 × 1,10 + 10 = 65 mq. Calcolatore pubblicato: (50 + 10) × 1,10 = 66 mq.
-2. **Punteggio della provincia.** L'Allegato 2 (p. 15 del PDF provincia) non è trascritto. Il punteggio usa lo schema codificato in `CanoneConcordatoVI`, identico all'Allegato 3 della città: fonte operativa dichiarata, non riscontrata sulla scansione.
+2. **Punteggio della provincia: chiuso.** Allegato 2, p. 15 del PDF provincia, trascritto in `dati-punteggi-provincia-p15.md`. Lo schema è **identico** all'Allegato 3 della città in ogni voce: tipologia, età, 12 accessori, punti degli accessori, soglie delle subfasce. La fonte dichiarata passa da «calcolatore esistente» ad «Allegato 2, pagina 15, Accordo provincia». I calcoli non cambiano. Anche lo schema codificato in `CanoneConcordatoVI` coincide.
+   - **Età 16–35 anni = 1 punto:** nella fonte della provincia è stampato e leggibile («Da sedici a trentacinque anni (1 punto)»). Questo conferma alla fonte primaria il valore della città, che sulla scansione non si legge e che era stato ricavato dal calcolatore del Comune.
+1-bis. **Coefficiente di superficie: approvato da Marco il 27/12/2026.** Il coefficiente si applica alla sola calpestabile, come da testo. La divergenza con `CanoneConcordatoVI` resta aperta: **quella utility andrà corretta a parte.**
 3. **Coefficiente osservato della città: precisione.** Con 1,14256 i valori del Comune si riproducono entro un centesimo. Tre celle su tredici differiscono di 0,01 € (per esempio 418,18 contro 418,17). Nessun coefficiente unico riproduce tutti i valori al centesimo, segno probabile di aggiornamenti annui a catena con arrotondamenti intermedi. Oltre 120 mq il Comune arrotonda prima l'euro/mq a due decimali, e il motore lo replica.
 4. **Fuori dall'ambito della pagina:** contratti transitori e per studenti, locazione parziale, regime del Superbonus. La pagina copre il solo contratto agevolato 3+2.
 

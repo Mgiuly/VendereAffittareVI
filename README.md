@@ -36,7 +36,9 @@ Il solo riferimento esterno è Google Fonts (Montserrat 600/700, Open Sans), com
 
 **Regole applicative.** Corpo degli Accordi (Titolo A, punti 4–11): superficie, coefficienti, maggiorazioni.
 - Il cumulo delle maggiorazioni è per somma. È un'interpretazione decisa da Marco: il testo dice solo «tra essi cumulabili».
-- Per l'età 16–35 anni il punteggio è 1 e la classe di superficie si calcola dopo il coefficiente. Entrambe le regole sono ricavate dal calcolatore del Comune.
+- Subfascia: Allegato 3 (p. 55) dell'Accordo città e Allegato 2 (p. 15) dell'Accordo provincia (`dati-punteggi-provincia-p15.md`), con schemi identici. L'età 16–35 anni vale 1 punto: stampato nella fonte della provincia e confermato dal calcolatore del Comune per la città.
+- La classe di superficie si calcola dopo il coefficiente: regola ricavata dal calcolatore del Comune.
+- Il coefficiente 1,10/1,20 si applica alla sola superficie calpestabile, come da testo (approvato da Marco). `CanoneConcordatoVI` lo applica anche agli accessori ed è da correggere a parte.
 
 **Protocolli integrativi del 10/07/2024.** Prorogano gli Accordi e non modificano le fasce:
 - città: https://firebasestorage.googleapis.com/v0/b/locaonline-e8157.firebasestorage.app/o/accordi%2Fvicenza-2019-01-28-protocollo-integrativo-2024-07-10.pdf?alt=media&token=2a21a7e8-5886-4051-a9ca-3023ecf5835b
@@ -86,7 +88,7 @@ Tutte elencate in `verifica/divergenze.md`. Le principali:
 - `CanoneConcordatoVI`:
   - include Vicenza nell'elenco della provincia;
   - cumula le maggiorazioni per prodotto;
-  - applica il coefficiente di superficie anche agli accessori;
+  - applica il coefficiente di superficie anche agli accessori (da correggere in quella utility);
   - non applica l'ISTAT 2022.
 - Protocollo 2024 della provincia: intestazione incongruente su Cartigliano, Sarcedo e Valdagno.
 - `ConvenienzaConcordato`: applica il 10% e la riduzione del 30% in ogni comune.

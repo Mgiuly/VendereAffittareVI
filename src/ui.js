@@ -172,6 +172,7 @@
       'Cedolare: ' + D.fisco.cedolareFonte + ' ' + (q.area === 'provincia' && !st.ata ? D.emergenzaFonte : D.ataFonte),
       'Registro: ' + D.fisco.registroFonte + ' Bollo (16 € ogni 4 facciate, per copia) a carico del conduttore salvo patto diverso: non conteggiato.',
       'IMU: base rendita × 1,05 × 160. ' + (q.area === 'citta' ? D.fisco.imuVicenza.fonte : 'Aliquote inserite dall’utente.') + ' Riduzione al 75% per il concordato (art. 1 c. 760 L. 160/2019).',
+      'Subfascia: ' + D.punteggio.fonte,
       'Plusvalenza: ' + D.fisco.plusvalenzaFonte,
       'IRPEF: aliquota marginale indicata dall’utente, applicata al reddito (95% del canone, ridotto di un ulteriore 30% solo per il concordato nei comuni ad alta tensione abitativa) o alla rendita rivalutata, se maggiore.',
       D.fisco.regime2027.nota + ' Le aliquote del 5% e dell’1% non sono applicate.',
