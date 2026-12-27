@@ -67,3 +67,59 @@ La concordanza conferma la trascrizione. Non conferma la vigenza: restano fuori 
 ## C. Riscontro aggiuntivo `ConvenienzaConcordato`
 
 Da eseguire al passo 4, sui calcoli libero contro concordato.
+
+## D. Passo 3 — esiti della verifica (27/12/2026), con stop
+
+### D.1 Protocolli integrativi del 10/07/2024
+
+- **Città.** "Protocollo integrativo dell'Accordo territoriale per il territorio del Comune di Vicenza", 10/07/2024, una pagina. Lettura visiva della copia in https://firebasestorage.googleapis.com/v0/b/locaonline-e8157.firebasestorage.app/o/accordi%2Fvicenza-2019-01-28-protocollo-integrativo-2024-07-10.pdf?alt=media&token=2a21a7e8-5886-4051-a9ca-3023ecf5835b (copia di terzi; quella del Comune non è stata reperita).
+  - Contenuto: definisce chi sono le organizzazioni firmatarie e proroga la validità dell'Accordo «fino all'adozione di un nuovo decreto ministeriale ai sensi degli artt. 2 e 4 della legge n. 431 del 1998 ed alla attuazione di questo».
+  - **Non modifica fasce né condizioni.** Nessuno stop per la città.
+- **Provincia.** "Protocollo integrativo dell'Accordo territoriale per i Comuni di…", 10/07/2024, due pagine. Lettura visiva della copia SUNIA (firmatario) in https://www.sunia.info/wp-content/uploads/2024/09/Protocollo-integrativo-accordo-territoriale-locazioni-Comuni-della-Provincia-di-Vicenza.pdf, intestazione riletta a 300 dpi.
+  - Il dispositivo è identico a quello della città: firmatari e proroga. Non modifica i valori delle fasce.
+  - **Stop:** l'elenco dei comuni nell'intestazione diverge dall'Accordo del 2019 su tre comuni:
+
+    | Comune | Accordo 2019 (110 comuni) | Protocollo 2024, intestazione |
+    |---|---|---|
+    | Cartigliano | Azzurra (<10k) | **Gialla** |
+    | Sarcedo | Gialla (<10k) | **sia Gialla sia Verde** (doppio, incoerenza interna) |
+    | Valdagno | assente (non nei 110) | **Arancione** |
+
+  - Altri scostamenti dell'intestazione sono solo nominali e coerenti con le fusioni: Mason e Molvena (ora Colceresa), Gambugliano (ora Sovizzo), Conco e Lusiana (ora Lusiana Conco), Campolongo, Cismon, San Nazario e Valstagna (ora Valbrenta), Barbarano e Mossano elencati separatamente.
+  - Non è dichiarato se l'intestazione intenda riclassificare questi comuni o sia un refuso di redazione. Il dispositivo non parla di zone, e Sarcedo compare in due zone. Con Cartigliano in Azzurra o in Gialla la fascia cambia. Valdagno ha probabilmente un Accordo proprio (elenco UNIAT: Arzignano, Bassano, Schio, Valdagno), ma il dato non è verificato.
+  - **Non risolto. Decisione richiesta a Marco.**
+
+### D.2 Aggiornamento ISTAT — città
+
+- Il PDF delle fasce sul sito del Comune (`217637-fascecanoneagevolato.pdf`, identico a `217642-accordotabelle.pdf`; metadati: creato il 13/04/2018, modificato il 13/11/2018) contiene i valori base, ed è anteriore alla firma dell'Accordo. Questo conferma che quella tabella è una base e non un valore vigente.
+- Il **calcolatore online del Comune** (https://servizi2.comune.vicenza.it/servizi/elenco/canone.php), interrogato il 27/12/2026, applica a tutte le celle un coefficiente costante **1,14256**. Prove registrate:
+
+  | Prova | Superficie considerata | Subfascia | Base 2019 | Comune | Rapporto |
+  |---|---|---|---|---|---|
+  | Z2, 80 mq | 80,00 | medio (4 pt) | 366–503 | 418,17–574,71 | 1,14254 / 1,14256 |
+  | Z2, 60 mq | 66,00 | medio (4 pt) | 292–359 | 333,63–410,18 | 1,14257 / 1,14256 |
+  | Z2, 130 mq | 130,00 | medio | 3,50–5,50 €/mq | 4,00–6,28 €/mq | coerente, arrotondato |
+  | Z1, 66 mq | 72,60 | medio | 389–583 | 444,45–666,11 | 1,14255 / 1,14256 |
+  | Z3, 75 mq | 75,00 | superiore (10 pt) | 446–555 | 509,58–634,12 | 1,14256 / 1,14256 |
+
+  - Il Comune non dichiara l'origine del coefficiente, cioè l'indice, il periodo e la quota del 75%. Il coefficiente è quindi un dato osservato e non una regola documentata. Va chiesta conferma all'Agenzia comunale per la locazione (aglocazione@comune.vicenza.it) o a un'organizzazione firmataria.
+- **Due regole applicative osservate nel calcolatore del Comune**, utili alle istruzioni di calcolo:
+  1. La classe di superficie si sceglie sulla superficie **dopo** il coefficiente 1,10/1,20. Esempio: 48 mq calpestabili × 1,10 = 52,8 mq, classe 51–70. Nelle classi fino a 120 mq il canone mensile della tabella non viene moltiplicato per il coefficiente: il coefficiente sposta solo la classe.
+  2. Età 16–35 anni = **1 punto**. Prova: stabile con più di 14 alloggi (1 pt), 16–35 anni, nessun accessorio → «Inferiore n. 2». È conferma operativa del Comune, non lettura dell'originale, ma basta a togliere l'incertezza ai fini del calcolo, con la fonte dichiarata.
+
+### D.3 Aggiornamento ISTAT — provincia
+
+- Oltre al 2022 (1,069), esistono comunicazioni dei Comuni per la variazione aprile 2023–aprile 2024. Esempi: Comune di Longare, 26/06/2024; modulo del Comune di Marano Vicentino «con adeguamento ISTAT dal 23-04-2024».
+- I coefficienti 2023, 2024, 2025 e 2026 non sono ancora raccolti da fonte primaria. Da completare dopo la decisione su D.1.
+
+### D.4 Parametri fiscali
+
+- **IMU Vicenza 2026: verificata.** Il Prospetto delle aliquote IMU 2026 (delibera C.C. n. 135 del 22/12/2025) e la Guida IMU 2026 del Comune riportano:
+  - **0,66%** per le abitazioni locate a concordato ex art. 2 c. 3 L. 431/98, con conduttore residente e contratto registrato;
+  - imposta **ridotta al 75%** (art. 1 c. 760 L. 160/2019);
+  - attestazione di rispondenza obbligatoria per i contratti dal 28/01/2019;
+  - 1,06% ordinaria (canone libero);
+  - 0,48% per gli studenti.
+
+  Il 2027 è da riverificare se il Comune approva aliquote nuove prima della pubblicazione.
+- **Ancora da verificare:** cedolare secca 10% e 21%, imposta di registro, plusvalenza al 26%. Una fonte secondaria (locaonline.it) segnala una possibile riduzione della cedolare concordato dal 2027 «non ancora legge». A ridosso del 31/12/2026, prima della pubblicazione, va verificata la legge di bilancio 2027 approvata.
