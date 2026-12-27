@@ -17,7 +17,7 @@ I risultati sono indicativi, fondati sulle ipotesi inserite dall'utente. Non son
 | `src/motore.js` | Funzioni di calcolo pure, usate sia dalla pagina sia dai test. |
 | `src/ui.js`, `src/pagina.html` | Interfaccia e modello della pagina. |
 | `build.mjs` | Assembla il file unico. Si blocca se trova riferimenti esterni diversi da Google Fonts o la frase «valutazione gratuita». |
-| `tests/` | `casi.mjs` (casi di accettazione), `riscontro-citta.mjs` (90/90 celle), `riscontro-comuni.mjs` (comuni contro calcolatore). |
+| `tests/` | `casi.mjs` (casi di accettazione), `riscontro-citta.mjs` (90/90 celle), `riscontro-comuni.mjs` (110/110 comuni: `src/dati.js` contro le trascrizioni del PDF; senza argomenti). |
 | `verifica/divergenze.md` | Riscontri e divergenze, elencate una per una. |
 
 Comandi: `node build.mjs`, poi `node tests/casi.mjs` e `node tests/riscontro-citta.mjs`.
