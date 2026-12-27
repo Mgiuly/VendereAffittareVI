@@ -1,31 +1,42 @@
 # Divergenze e riscontri — Progetto 2
 
-Stato al 27 dicembre 2026, passo 1. Sezioni separate per provincia e città, ciascuna con le sue fonti.
+Stato al 27 dicembre 2026, passo 2 (sosta per revisione di Marco). Sezioni separate per provincia e città, ciascuna con le sue fonti.
 
 ## A. Provincia
 
 Fonti:
 - Primaria: trascrizione dell'All. 1, pagina 13 di `fonti/Accordo_territoriale_Comuni_Provincia_Vicenza.pdf` (in `dati-fasce-e-verifica-fonti.md`, §2).
 - Riscontro principale: `Mgiuly/CanoneConcordatoVI`, file `Accordo territoriale Provincia.html`, commit `24c2d86`.
+- Regole: `dati-regole-corpo-provincia.md` (trascrizione pp. 1–12 del corpo, consegnata da Marco il 27/12/2026).
 - Aggiornamento: comunicazione APE-Confedilizia del 7/10/2022, coefficiente 1,069.
 
 ### A.1 Valori delle fasce (base 2019)
 
 Esito: 21/21 celle concordano (7 zone × 3 subfasce, min e max). La tabella `fasce` del calcolatore riproduce la trascrizione dell'All. 1 senza scarti.
 
-### A.2 Divergenze e punti da chiudere
+### A.2 Divergenze ed esiti
 
-1. **Aggiornamento ISTAT.** Il calcolatore usa la base 2019 e non applica il coefficiente 1,069 del 2022. Questa è una scelta di base, non un errore di valori, ma va dichiarata in pagina.
-2. **Vicenza nell'elenco dei comuni.** L'elenco include `Vicenza` in zona GIALLA. La città ha però un Accordo proprio (Zona 1/2/3), quindi nel Progetto 2 va esclusa dall'elenco della provincia. Da segnalare anche ai fini della manutenzione di `CanoneConcordatoVI`.
-3. **Thiene.** Il calcolatore lo classifica GIALLA, con le sottotabelle centro e periferia. I valori concordano con l'All. 1. Resta da chiarire come si delimitano centro e periferia: il calcolatore lascia la scelta all'utente.
-4. **Fascia di popolazione.** Il calcolatore classifica i comuni come <10k o >10k. I valori delle fasce non cambiano con la popolazione, ma la classe determina se applicare il +15% ai transitori, che il calcolatore riconosce solo per i comuni sopra 10k. La regola sta nel corpo dell'Accordo della provincia, che è una scansione non trascritta, quindi non è ancora riscontrata.
-5. **Maggiorazioni.** Il calcolatore applica per la provincia le stesse percentuali della città:
+1. **Aggiornamento ISTAT (base).** Il calcolatore usa la base 2019 e non applica il coefficiente 1,069 del 2022. La nuova pagina dichiara quale base usa. Resta da verificare se esistono aggiornamenti successivi al 2022.
+2. **ISTAT, percentuali nei titoli: probabile refuso, non risolto.** Nel Titolo A le fasce si aggiornano fino al 100% per i nuovi contratti, mentre il canone in corso si aggiorna fino al 75%. Nel Titolo B le due percentuali risultano invertite. Lo segnalo come probabile refuso e non scelgo nessuna delle due letture in silenzio. In pagina, il Titolo B porta un'avvertenza.
+3. **Transitori, +15%: confermato.** Il testo (Titolo B, punto 3) prevede la maggiorazione solo per i comuni sopra 10.000 abitanti, come già fa il calcolatore. Nessuna divergenza.
+4. **Maggiorazioni: percentuali confermate, cumulo divergente.** Le percentuali sono identiche a quelle della città:
    - durata: +2 / +3 / +4%;
-   - arredo: +5 / +10 / +15% e semi-arredato +5%;
+   - arredo: +15 / +10 / +5% e semi-arredato +5%;
    - art. 2: +2%.
 
-   Le combina per moltiplicazione (prodotto dei fattori). Restano due punti aperti: le percentuali non sono riscontrate sul corpo dell'Accordo della provincia, e la somma prevista dal punto 11 dell'Accordo città ("cumulabili") potrebbe intendere un'addizione invece di un prodotto. Nel Progetto 2 non applico nessuna maggiorazione alla provincia finché la regola non viene confermata.
-6. **Elenco dei comuni.** Il calcolatore elenca 111 comuni, Vicenza compresa. L'elenco ufficiale dei comuni per zona sta nel corpo dell'Accordo della provincia, che non è trascritto. Per ora l'elenco del calcolatore vale come fonte operativa dichiarata, non come riscontro.
+   Il calcolatore le combina per **prodotto** dei fattori, mentre il Progetto 2 applica la **somma** delle percentuali sul canone base, per decisione di Marco del 27/12/2026. Il testo dice solo «tra essi cumulabili» e non indica la modalità, quindi la somma va dichiarata come interpretazione nel README e in pagina. Lo scarto è piccolo: con +4%, +15% e +2% il prodotto dà +22,0% e la somma +21%.
+5. **Elenco dei comuni: 111 nel calcolatore, 110 nel PDF.** Il PDF non include Vicenza in nessuna zona, mentre il calcolatore la mette in zona Gialla (>10k). Il riscontro per zona e per classe di popolazione è questo:
+
+   | Zona | PDF a) <10k | Calcolatore <10k | PDF b) >10k | Calcolatore >10k |
+   |---|---|---|---|---|
+   | Azzurra | 18 | 18, nomi identici | 0 | 0 |
+   | Gialla | 22 (da Bolzano Vicentino a Zanè) | 22, stessi estremi | 12 | 12 + **Vicenza** |
+   | Arancione | 21 (da Alonte a Zermeghedo) | 21, stessi estremi | 7 | 7, nomi identici |
+   | Verde | 24 (da Arsiero a Zugliano) | 24, stessi estremi | 0 | 0 |
+   | Bianca | 6 | 6, nomi identici | 0 | 0 |
+
+   Unica differenza: Vicenza, che nel Progetto 2 è esclusa. Limite del riscontro: per Gialla a), Arancione a) e Verde a) il file dati riporta solo il conteggio e gli estremi dell'elenco, non i singoli nomi. Per quei 67 comuni concordano quindi il numero e il primo e l'ultimo nome. Il riscontro nome per nome si chiude trascrivendo i tre elenchi completi.
+6. **Thiene.** È tra i comuni Gialla >10k sia nel PDF sia nel calcolatore. I valori di centro e periferia concordano con l'All. 1. Il confine tra centro e periferia non è definito, quindi lo sceglie l'utente, con un'avvertenza.
 
 ## B. Città di Vicenza
 
@@ -36,7 +47,9 @@ Fonti:
 
 ### B.1 Valori delle fasce
 
-Esito del riscontro a vista: 90/90 celle concordano (3 zone × 3 subfasce × 5 classi di superficie × min/max). La conferma automatica è prevista al passo 2.
+Esito del riscontro a vista: 90/90 celle concordano.
+Esito del riscontro automatico (passo 2, `node tests/riscontro-citta.mjs`): 90 celle per fonte, **0 divergenze**, nessun minimo superiore al massimo.
+La concordanza conferma la trascrizione. Non conferma la vigenza: restano fuori gli aggiornamenti ISTAT annui e il protocollo 2024.
 
 ### B.2 Punti aperti
 
