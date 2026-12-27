@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>Vendere o affittare a Vicenza — confronto dei netti | Giuliato&amp;Battistin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2C3E50;--deep:#0D1F31;--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.34);
+  --text:rgba(255,255,255,.88);--muted:rgba(255,255,255,.72);--white:#fff;
+  --teal:#0F766E;--teal-hover:#115E59;--mint:#32D296;--red:#E74C3C;--red-text:#FF9B8F;--amber:#B45309;
+  --sheet:#fff;--sheet-text:#2C3E50;--sheet-muted:#56677A;--sheet-line:#DCE1E6;--sheet-soft:#F4F6F8;
+  --font-display:'Montserrat','Helvetica Neue',Arial,sans-serif;--font-body:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;
+  --radius-panel:16px;--radius-field:10px;--radius-pill:9999px;
+  --shadow-panel:0 18px 40px -18px rgba(0,0,0,.55);--shadow-focus:0 0 0 3px rgba(50,210,150,.35);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font-family:var(--font-body);font-size:15px;line-height:1.6;margin:0;padding:var(--space-5) var(--space-2) 96px;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint);color:var(--deep)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+.container{max-width:960px;margin:0 auto}
+html.embedded body{padding-top:var(--space-2);padding-bottom:var(--space-4)}
+html.embedded .page-head .brand,html.embedded .page-head h1{display:none}
+html.embedded .page-head{margin-bottom:var(--space-3)}
+.page-head{text-align:center;margin-bottom:var(--space-4)}
+.page-head .brand{font-family:var(--font-display);font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 var(--space-2)}
+.page-head h1{font-family:var(--font-display);font-size:clamp(26px,5vw,36px);font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--white);margin:0;text-wrap:balance}
+.page-head .subtitle{margin:var(--space-2) auto 0;max-width:62ch;color:var(--muted)}
+.note{margin:0 0 var(--space-4);padding:var(--space-2) var(--space-3);background:rgba(250,145,90,.1);border:1px solid rgba(250,145,90,.4);border-radius:var(--radius-field);font-size:13.5px;line-height:1.6}
+.note strong{color:var(--white)}
+form{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);padding:var(--space-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:var(--space-5);row-gap:var(--space-5);align-items:start}
+@media (max-width:640px){form{padding:var(--space-3)}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset.wide{grid-column:1/-1}
+legend{float:left;width:100%;padding:0 0 var(--space-2);margin:0 0 var(--space-3);border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.3;color:var(--white)}
+legend+*{clear:both}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-2)}
+.field+.field{margin-top:var(--space-2)}
+.grid2 .field+.field{margin-top:0}
+.field>label,.choices-label{display:block;margin-bottom:6px;font-weight:600;font-size:13.5px}
+.field input[type=number],.field select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-field);font:inherit;font-size:16px;color:var(--white);background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.field select option,.field select optgroup{color:#1B2733;background:#fff}
+.field input:hover,.field select:hover{border-color:rgba(255,255,255,.55)}
+.field input:focus,.field select:focus{border-color:var(--mint);outline:none;box-shadow:var(--shadow-focus)}
+[aria-invalid=true]{border-color:var(--red)!important}
+.hint{font-size:12.5px;color:var(--muted);margin:5px 0 0;display:block;line-height:1.5}
+.warn{font-size:12.5px;color:#FFD3B5;margin:6px 0 0;display:block;line-height:1.5}
+.choices{display:grid;gap:2px}
+.choices.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:var(--space-3)}
+.choice{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 4px;font-size:14px;cursor:pointer;line-height:1.4}
+.choice input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--mint);cursor:pointer}
+.box{margin-top:var(--space-2);padding:var(--space-2);background:rgba(255,255,255,.05);border-radius:var(--radius-field)}
+details.box summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.tri{margin-top:var(--space-2);font-size:13.5px}
+.tri .src{padding:var(--space-1) 0;border-top:1px solid var(--line)}
+.tri .src b{color:var(--white)}
+.form-error{grid-column:1/-1;margin:0;text-align:center;color:var(--red-text);font-weight:600;font-size:14px}
+.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn-primary{background:var(--teal)}.btn-primary:hover{background:var(--teal-hover)}
+#btn-calc{grid-column:1/-1;justify-self:center;width:min(100%,380px);text-transform:uppercase}
+.results{margin-top:var(--space-5);background:var(--sheet);color:var(--sheet-muted);padding:var(--space-5);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);scroll-margin-top:var(--space-3)}
+@media (max-width:640px){.results{padding:var(--space-3)}}
+.results:focus{outline:none}
+.results.reveal{animation:reveal .5s var(--ease-out)}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.results.reveal{animation:none}.btn{transition:none}.btn:hover{transform:none}}
+.results h2{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--sheet-text);margin:0 0 var(--space-2);padding-top:var(--space-4);border-top:1px solid var(--sheet-line)}
+.results h2:first-child{padding-top:0;border-top:0}
+.kicker{margin:0;font-family:var(--font-display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.big{display:block;margin:6px 0 var(--space-1);font-family:var(--font-display);font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--sheet-text);font-variant-numeric:tabular-nums}
+.sheet-note{margin:0 0 var(--space-2);font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:700}
+.pill.ok{background:#DCFCE7;color:#14532D}.pill.ko{background:#FEE2E2;color:#7F1D1D}.pill.mid{background:#FEF3C7;color:#78350F}
+.tbl-wrap{overflow-x:auto;margin:0 0 var(--space-2)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--sheet-line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--font-display);font-size:12.5px;letter-spacing:.04em;color:var(--sheet-text);background:var(--sheet-soft)}
+tr.strong td{font-weight:700;color:var(--sheet-text)}
+td small{display:block;color:var(--sheet-muted);font-weight:400}
+.bars{display:grid;gap:var(--space-1);margin:var(--space-2) 0}
+.bar{display:grid;grid-template-columns:150px 1fr auto;gap:var(--space-1);align-items:center;font-size:13.5px}
+.bar .track{height:14px;background:var(--sheet-soft);border-radius:var(--radius-pill);overflow:hidden}
+.bar .fill{height:100%;background:var(--teal);border-radius:var(--radius-pill)}
+.bar.v .fill{background:var(--sheet-text)}.bar.c .fill{background:#32D296}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/-1;order:3}}
+.list{margin:0;padding-left:20px;font-size:13.5px}.list li+li{margin-top:6px}
+.results :focus-visible{outline-color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="page-head">
+  <p class="brand">Giuliato&amp;Battistin · Utility</p>
+  <h1>Vendere o affittare a Vicenza e provincia</h1>
+  <p class="subtitle">Confronto dei netti tra vendita, affitto a canone libero e affitto a canone concordato, sulle ipotesi che inserisci tu.</p>
+</header>
+
+<p class="note"><strong>Calcoli indicativi, non consulenza fiscale.</strong> I risultati dipendono interamente dalle ipotesi inserite (valore, canoni, aliquota IRPEF, costi). Le fasce del concordato sono quelle degli Accordi territoriali 2019, prorogati dai protocolli integrativi del 10/07/2024. Per le agevolazioni del concordato serve l’attestazione di rispondenza di un’organizzazione firmataria. La pagina non indica quale via convenga: mostra i numeri e le ipotesi.</p>
+
+<form id="f" novalidate>
+  <fieldset>
+    <legend>Immobile e territorio</legend>
+    <div class="field">
+      <label for="area">Dove si trova</label>
+      <select id="area"><option value="citta">Vicenza città</option><option value="provincia">Comune della provincia</option></select>
+    </div>
+    <div class="field" id="w-zona">
+      <span class="choices-label" id="l-zona">Zona dell’Accordo (città)</span>
+      <div class="choices" role="radiogroup" aria-labelledby="l-zona">
+        <label class="choice"><input type="radio" name="zona" value="1"> Zona 1 — centro</label>
+        <label class="choice"><input type="radio" name="zona" value="2" checked> Zona 2</label>
+        <label class="choice"><input type="radio" name="zona" value="3"> Zona 3</label>
+      </div>
+      <span class="warn">La zona va verificata sull’elenco stradale dell’Allegato 1.b dell’Accordo (via e numero civico): qui è una tua scelta.</span>
+    </div>
+    <div id="w-prov" hidden>
+      <div class="field">
+        <label for="comune">Comune</label>
+        <select id="comune"></select>
+        <span class="hint" id="h-comune"></span>
+      </div>
+      <div class="field" id="w-thiene" hidden>
+        <label for="thiene">Thiene: posizione</label>
+        <select id="thiene"><option value="centro">Centro</option><option value="periferia">Periferia</option></select>
+        <span class="hint">L’Accordo non definisce il confine tra centro e periferia: scelta dell’utente.</span>
+      </div>
+      <div class="field">
+        <label for="basep">Valori delle fasce</label>
+        <select id="basep"><option value="2019">Base 2019 (All. 1)</option><option value="2022">Aggiornamento ISTAT 2022 (×1,069)</option></select>
+        <span class="hint">Esistono comunicazioni di aggiornamenti successivi al 2022 (per esempio aprile 2024), non raccolti qui: verificali con l’organizzazione che attesta il contratto.</span>
+      </div>
+      <div class="box" id="w-emerg">
+        <label class="choice"><input type="checkbox" id="emerg" checked> Comune con stato di emergenza deliberato nel quinquennio prima del 28/05/2014 (cedolare concordato al 10%)</label>
+        <span class="hint" id="h-emerg"></span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="rendita">Rendita catastale (euro)</label>
+      <input type="number" id="rendita" min="0" step="0.01" inputmode="decimal" placeholder="Da visura">
+      <span class="hint">Serve per IMU e per il confronto con il canone ai fini delle imposte.</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Superficie secondo l’Accordo</legend>
+    <div class="grid2">
+      <div class="field"><label for="s-calp">Calpestabile (mq)</label><input type="number" id="s-calp" min="0" step="0.01" inputmode="decimal" placeholder="Es. 60"></div>
+      <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="al 50%"></div>
+      <div class="field"><label for="s-pa">Posto auto in autorimessa comune (mq)</label><input type="number" id="s-pa" min="0" step="0.01" inputmode="decimal" placeholder="al 20%"></div>
+      <div class="field"><label for="s-bal">Balconi, terrazze, cantine (mq)</label><input type="number" id="s-bal" min="0" step="0.01" inputmode="decimal" placeholder="al 25%"></div>
+      <div class="field"><label for="s-sco">Scoperto esclusivo (mq)</label><input type="number" id="s-sco" min="0" step="0.01" inputmode="decimal" placeholder="al 15%"></div>
+      <div class="field"><label for="s-ver">Verde condominiale, quota (mq)</label><input type="number" id="s-ver" min="0" step="0.01" inputmode="decimal" placeholder="al 10%"></div>
+    </div>
+    <span class="hint">Coefficiente sulla sola calpestabile: 1,20 fino a 45,99 mq; 1,10 da 46 a 69,99 mq; 1,00 da 70 mq (Titolo A, punto 7).</span>
+  </fieldset>
+
+  <fieldset>
+    <legend>Elementi oggettivi (subfascia)</legend>
+    <div class="field">
+      <label for="tip">Tipologia edilizia</label>
+      <select id="tip"><option value="casa">Casa singola, bifamiliare, a schiera (3 punti)</option><option value="fino14" selected>Stabile fino a 14 alloggi (2 punti)</option><option value="oltre14">Stabile con più di 14 alloggi (1 punto)</option></select>
+    </div>
+    <div class="field">
+      <label for="eta">Anno di costruzione o ristrutturazione integrale</label>
+      <select id="eta"><option value="0-15">Da 0 a 15 anni (2 punti)</option><option value="16-35">Da 16 a 35 anni (1 punto)</option><option value="oltre35" selected>Oltre 35 anni (0 punti)</option></select>
+      <span class="hint" id="h-eta" hidden>16–35 anni: punto illeggibile sulla scansione dell’Accordo città, confermato a 1 dal calcolatore ufficiale del Comune di Vicenza.</span>
+    </div>
+    <div class="field">
+      <span class="choices-label" id="l-acc">Accessori e servizi in dotazione</span>
+      <div class="choices" role="group" aria-labelledby="l-acc" id="acc"></div>
+    </div>
+    <div class="field">
+      <label for="subm">Subfascia</label>
+      <select id="subm"><option value="">Calcolata dal punteggio</option><option value="inferiore">Inferiore (correzione manuale)</option><option value="medio">Medio (correzione manuale)</option><option value="superiore">Superiore (correzione manuale)</option></select>
+      <span class="hint" id="h-punti"></span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone concordato (3+2)</legend>
+    <div class="field">
+      <label for="dur">Durata del contratto</label>
+      <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
+    </div>
+    <div class="field">
+      <label for="arr">Arredo</label>
+      <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
+    </div>
+    <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
+    <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
+    <div class="field">
+      <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
+      <input type="number" id="cc" min="0" step="1" inputmode="decimal" placeholder="Dentro la fascia">
+      <span class="hint" id="h-fascia"></span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone libero (4+4)</legend>
+    <div class="field">
+      <label for="cl">Canone libero ipotizzato (euro/mese)</label>
+      <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
+    </div>
+    <div class="field">
+      <label for="tax-l">Tassazione usata nel confronto</label>
+      <select id="tax-l"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
+    </div>
+    <div class="field">
+      <label for="tax-c">Tassazione usata nel confronto (concordato)</label>
+      <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Ipotesi comuni all’affitto</legend>
+    <div class="grid2">
+      <div class="field"><label for="sfitto">Mesi di sfitto all’anno</label><input type="number" id="sfitto" min="0" max="12" step="0.5" inputmode="decimal" value="1"></div>
+      <div class="field"><label for="irpef">Aliquota IRPEF marginale (%)</label><input type="number" id="irpef" min="0" max="60" step="0.1" inputmode="decimal" placeholder="Tuo dato"><span class="hint">Comprese le addizionali: è un tuo dato, non un valore presunto.</span></div>
+      <div class="field"><label for="cond">Condominio a tuo carico (euro/anno)</label><input type="number" id="cond" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="man">Manutenzione (euro/anno)</label><input type="number" id="man" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="ass">Assicurazione (euro/anno)</label><input type="number" id="ass" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="imu-l">IMU canone libero (%)</label><input type="number" id="imu-l" min="0" max="1.2" step="0.01" inputmode="decimal"></div>
+      <div class="field"><label for="imu-c">IMU concordato (%)</label><input type="number" id="imu-c" min="0" max="1.2" step="0.01" inputmode="decimal"><span class="hint" id="h-imu"></span></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Vendita</legend>
+    <div class="field">
+      <label for="val">Valore di vendita stimato (euro)</label>
+      <input type="number" id="val" min="0" step="1000" inputmode="decimal" placeholder="Tua stima">
+      <span class="hint">Input libero: è la tua stima, non una valutazione.</span>
+    </div>
+    <details class="box" id="tri">
+      <summary>Aiuto facoltativo: tre fonti per orientare la stima</summary>
+      <div class="grid2">
+        <div class="field"><label for="t-mq">Superficie commerciale (mq)</label><input type="number" id="t-mq" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="t-omi1">OMI ultimo semestre, min (euro/mq)</label><input type="number" id="t-omi1" min="0" step="10" inputmode="decimal"></div>
+        <div class="field"><label for="t-omi2">OMI, max (euro/mq)</label><input type="number" id="t-omi2" min="0" step="10" inputmode="decimal"></div>
+        <div class="field"><label for="t-bor1">Borsino CCIAA Vicenza, min (euro/mq)</label><input type="number" id="t-bor1" min="0" step="10" inputmode="decimal"></div>
+        <div class="field"><label for="t-bor2">Borsino, max (euro/mq)</label><input type="number" id="t-bor2" min="0" step="10" inputmode="decimal"></div>
+        <div class="field"><label for="t-ann">Prezzo richiesto annunci (euro/mq)</label><input type="number" id="t-ann" min="0" step="10" inputmode="decimal"></div>
+        <div class="field"><label for="t-sc">Sconto medio di trattativa (%)</label><input type="number" id="t-sc" min="0" max="50" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="tri" id="tri-out" aria-live="polite"></div>
+      <span class="hint">Le tre fonti restano separate e non vengono fuse in un numero: il valore di vendita lo decidi tu.</span>
+    </details>
+    <div class="grid2" style="margin-top:16px">
+      <div class="field"><label for="prov">Provvigione agenzia, IVA inclusa (%)</label><input type="number" id="prov" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Tuo accordo"></div>
+      <div class="field"><label for="altri">Altri costi di vendita (euro)</label><input type="number" id="altri" min="0" step="10" inputmode="decimal" placeholder="APE, conformità, ipoteca"></div>
+    </div>
+    <div class="box">
+      <span class="choices-label">Plusvalenza</span>
+      <div class="field">
+        <label for="pro">Come hai ottenuto l’immobile</label>
+        <select id="pro"><option value="acquisto">Acquisto o costruzione</option><option value="donazione">Donazione</option><option value="successione">Successione (esente)</option></select>
+      </div>
+      <div class="grid2" id="w-plus">
+        <div class="field"><label for="anni">Anni di possesso</label><input type="number" id="anni" min="0" step="0.5" inputmode="decimal" placeholder="Es. 3"><span class="hint" id="h-anni">Per le donazioni contano gli anni dall’acquisto del donante.</span></div>
+        <div class="field"><label for="costo">Costo fiscale (euro)</label><input type="number" id="costo" min="0" step="100" inputmode="decimal"><span class="hint">Prezzo d’acquisto più costi inerenti documentati.</span></div>
+      </div>
+      <label class="choice" id="w-ap"><input type="checkbox" id="ap"> Abitazione principale tua o dei familiari per la maggior parte del periodo (esente)</label>
+      <div class="field"><label for="tax-v">Tassazione usata nel confronto</label><select id="tax-v"><option value="sost">Imposta sostitutiva 26% dal notaio</option><option value="irpef">IRPEF ordinaria</option></select></div>
+      <span class="hint">Escluso dal modulo: immobili con interventi Superbonus (regime proprio, art. 76 c. 1 lett. c TUIR).</span>
+    </div>
+  </fieldset>
+
+  <fieldset class="wide">
+    <legend>Orizzonte del confronto</legend>
+    <div class="choices two" role="radiogroup" aria-label="Orizzonte">
+      <label class="choice"><input type="radio" name="oriz" value="5" checked> 5 anni</label>
+      <label class="choice"><input type="radio" name="oriz" value="10"> 10 anni</label>
+    </div>
+  </fieldset>
+
+  <p class="form-error" id="err" role="alert" hidden></p>
+  <button type="submit" class="btn btn-primary" id="btn-calc">Calcola il confronto</button>
+</form>
+
+<section class="results" id="res" tabindex="-1" hidden aria-live="polite"></section>
+</div>
+
+<script>
+/* Blocco dati — Progetto 2 «Vendere o affittare a Vicenza».
+   Ogni valore porta fonte e data di verifica. Nessun valore è stato estratto dalle scansioni in fonti/:
+   le tabelle provengono dai file dati trascritti e riscontrati (vedi verifica/divergenze.md). */
+var DATI = {
+  verificatoIl: '27/12/2026',
+
+  citta: {
+    fonte: 'Accordo territoriale Comune di Vicenza 08/01/2019 (dep. 28/01/2019), All. 2 «Fasce di oscillazione», p. 54 di fonti/Accordo_Territoriale_Vicenza_completo_allegati_2019.pdf; trascrizione dati-fasce-citta-da-allegati.md, riscontrata 90/90 con la tabella del sito del Comune.',
+    classi: ['fino 50 mq', '51–70 mq', '71–100 mq', '101–120 mq', 'oltre 120 mq'],
+    limitiClassi: [50, 70, 100, 120],          // classe scelta sulla superficie convenzionale (regola osservata sul calcolatore del Comune)
+    // colonne 0–3: canone mensile complessivo in euro; colonna 4: euro/mq al mese
+    fasce: {
+      1: { inferiore: [[116,255],[255,308],[308,389],[389,442],[3.50,4.50]],
+           medio:     [[255,354],[308,416],[389,583],[442,608],[4.50,6.00]],
+           superiore: [[354,434],[416,487],[583,730],[608,762],[6.00,8.00]] },
+      2: { inferiore: [[116,244],[244,292],[292,366],[366,414],[3.00,3.50]],
+           medio:     [[244,324],[292,359],[366,503],[414,555],[3.50,5.50]],
+           superiore: [[324,393],[359,439],[503,624],[555,694],[5.50,7.00]] },
+      3: { inferiore: [[116,229],[229,272],[272,338],[338,381],[2.50,3.50]],
+           medio:     [[229,307],[272,324],[338,446],[381,497],[3.50,5.00]],
+           superiore: [[307,370],[324,399],[446,555],[497,624],[5.00,6.50]] }
+    },
+    coeffOsservatoComune: 1.14256,
+    coeffOsservatoFonte: 'Calcolatore online del Comune di Vicenza (servizi2.comune.vicenza.it/servizi/elenco/canone.php), interrogato il 27/12/2026: coefficiente costante sulle fasce base 2019. Origine (indice, periodo, quota 75%) non documentata dal Comune.'
+  },
+
+  provincia: {
+    fonte: 'Accordo territoriale Comuni della provincia di Vicenza 03/04/2019 (dep. 23/04/2019), All. 1, p. 13 di fonti/Accordo_territoriale_Comuni_Provincia_Vicenza.pdf; trascrizione dati-fasce-e-verifica-fonti.md §2, riscontrata 21/21 con CanoneConcordatoVI.',
+    fasce: { // euro/mq al mese
+      AZZURRA:          { inferiore:[2.5,4.0], medio:[3.0,5.0], superiore:[3.5,5.5] },
+      GIALLA:           { inferiore:[2.5,4.5], medio:[3.5,5.5], superiore:[4.5,7.0] },
+      THIENE_CENTRO:    { inferiore:[3.5,5.5], medio:[4.5,7.0], superiore:[5.0,8.0] },
+      THIENE_PERIFERIA: { inferiore:[2.5,4.5], medio:[3.5,5.5], superiore:[4.5,7.0] },
+      ARANCIONE:        { inferiore:[3.0,5.5], medio:[3.5,7.0], superiore:[4.0,8.0] },
+      VERDE:            { inferiore:[2.5,4.0], medio:[3.0,5.0], superiore:[3.5,6.0] },
+      BIANCA:           { inferiore:[3.5,5.5], medio:[4.5,7.0], superiore:[5.0,8.0] }
+    },
+    coeffIstat2022: 1.069,
+    coeffIstat2022Fonte: 'APE-Confedilizia Vicenza, comunicazione del 07/10/2022 (prot. 0018481 del 10/10/2022): 100% della variazione ISTAT aprile 2019–aprile 2022 (+6,9%).',
+    // Elenchi da dati-regole-corpo-provincia.md e dati-elenchi-comuni-sotto10000.md (110 comuni, verificati sul PDF). Vicenza esclusa (Accordo proprio).
+    comuni: {
+      AZZURRA: { sotto10k: ['Agugliaro','Albettone','Asigliano Veneto','Barbarano Mossano','Campiglia dei Berici','Cartigliano','Castegnero','Longare','Montegalda','Montegaldella','Nanto','Noventa Vicentina','Orgiano','Pojana Maggiore','Sossano','Val Liona','Villaga','Zovencedo'], sopra10k: [] },
+      GIALLA: { sotto10k: ['Bolzano Vicentino','Breganze','Bressanvido','Colceresa','Grisignano di Zocco','Grumolo delle Abbadesse','Marano Vicentino','Montecchio Precalcino','Monticello Conte Otto','Mussolente','Nove','Pianezze','Pozzoleone','Quinto Vicentino','Rossano Veneto','Sandrigo','Santorso','San Vito Leguzzano','Sarcedo','Schiavon','Villaverla','Zanè'],
+                sopra10k: ['Caldogno','Camisano Vicentino','Cassola','Dueville','Isola Vicentina','Malo','Marostica',"Romano d'Ezzelino",'Rosà','Tezze sul Brenta','Thiene','Torri di Quartesolo'] },
+      ARANCIONE: { sotto10k: ['Alonte','Altissimo','Arcugnano','Brendola','Brogliano','Castelgomberto','Costabissara','Crespadoro','Gambellara','Gambugliano','Montebello Vicentino','Monte di Malo','Monteviale','Montorso Vicentino','Nogarole Vicentino','Recoaro Terme','San Pietro Mussolino','Sarego','Sovizzo','Trissino','Zermeghedo'],
+                   sopra10k: ['Altavilla Vicentina','Arzignano','Chiampo','Cornedo Vicentino','Creazzo','Lonigo','Montecchio Maggiore'] },
+      VERDE: { sotto10k: ['Arsiero','Caltrano','Calvene','Carrè','Chiuppano','Cogollo del Cengio','Fara Vicentino','Laghi','Lastebasse','Lugo di Vicenza','Lusiana Conco','Pedemonte','Piovene Rocchette','Posina','Pove del Grappa','Salcedo','Solagna','Tonezza del Cimone','Torrebelvicino','Valbrenta','Valdastico','Valli del Pasubio',"Velo d'Astico",'Zugliano'], sopra10k: [] },
+      BIANCA: { sotto10k: ['Asiago','Enego','Foza','Gallio','Roana','Rotzo'], sopra10k: [] }
+    },
+    avvertenzeComune: {
+      'Cartigliano': "Nell'intestazione del protocollo integrativo del 10/07/2024 compare in zona Gialla; qui vale l'Accordo 2019 (zona Azzurra).",
+      'Sarcedo': "Nell'intestazione del protocollo integrativo del 10/07/2024 compare sia in zona Gialla sia in zona Verde; qui vale l'Accordo 2019 (zona Gialla).",
+      'San Vito Leguzzano': 'Grafia del PDF dell\u2019Accordo; nome ufficiale del Comune: San Vito di Leguzzano.',
+      'Gambugliano': 'Dal 2024 fuso nel Comune di Sovizzo (ISTAT, novità 2024); l\u2019Accordo 2019 lo elenca ancora separato.'
+    },
+    esclusi: 'Vicenza (Accordo proprio), Bassano del Grappa, Schio e Valdagno (Accordi territoriali propri) non sono tra i 110 comuni dell\u2019Accordo provincia.'
+  },
+
+  // Allegato 3 città (p. 55) e Allegato 2 provincia (schema identico nel calcolatore CanoneConcordatoVI; p. 15 del PDF provincia non trascritta)
+  punteggio: {
+    tipologia: { casa: 3, fino14: 2, oltre14: 1 },
+    eta: { '0-15': 2, '16-35': 1, 'oltre35': 0 },
+    etaNota: 'Età 16–35 anni = 1 punto: valore illeggibile sulla scansione della città, confermato dal calcolatore ufficiale del Comune di Vicenza (prova del 27/12/2026).',
+    accessori: [[10,5],[7,4],[4,3],[2,2],[1,1],[0,0]],
+    soglie: { superiore: 6, medio: 3 }
+  },
+
+  superficie: { // Titolo A punto 7, identico per città e provincia
+    garage: 0.50, postoAutoComune: 0.20, balconiCantine: 0.25, scoperta: 0.15, verdeCondominiale: 0.10,
+    coeff: [[70, 1.00], [46, 1.10], [0, 1.20]]
+  },
+
+  maggiorazioni: { // Titolo A punti 8–11; cumulo per SOMMA (interpretazione decisa da Marco il 27/12/2026)
+    durata: { 3: 0, 4: 2, 5: 3, 6: 4 },
+    arredo: { nessuno: 0, semi: 5, completoRecente: 15, completoMedio: 10, completoVecchio: 5 },
+    art2: 2
+  },
+
+  fisco: {
+    cedolareLibero: 0.21,
+    cedolareConcordato: 0.10,
+    cedolareFonte: 'Art. 3 c. 2 D.Lgs. 23/2011; art. 9 c. 2-bis DL 47/2014; scheda AdE «Cedolare secca – Che cos\u2019è» e Guida affitti AdE (verifica 27/12/2026).',
+    regime2027: { attivo: false, concordato: 0.05, under36: 0.01,
+      nota: 'Legge di bilancio 2027, nuovo art. 360-quinquies TUIR: approvata alla Camera il 22/12/2026, voto finale del Senato atteso entro il 30/12/2026. Da attivare solo dopo la pubblicazione in Gazzetta Ufficiale.' },
+    forfaitIrpef: 0.95,
+    riduzioneAta: 0.30,          // art. 8 L. 431/1998: reddito IRPEF e base del registro, solo comuni ad alta tensione abitativa
+    registro: 0.02, registroMinimo: 67, quotaLocatore: 0.5,
+    registroFonte: 'Scheda AdE «Registrazione di un nuovo contratto – Quanto si paga» (verifica 27/12/2026).',
+    rivalutazioneRendita: 1.05, moltiplicatoreImu: 160, riduzioneImuConcordato: 0.75,
+    imuVicenza: { libero: 1.06, concordato: 0.66,
+      fonte: 'Prospetto aliquote IMU 2026 del Comune di Vicenza, delibera C.C. n. 135 del 22/12/2025; Guida IMU 2026. Concordato: art. 2 c. 3 L. 431/98, conduttore residente, contratto registrato, attestazione di rispondenza.' },
+    plusvalenza: 0.26,
+    plusvalenzaFonte: 'Art. 244 D.Lgs. 117/2026 (ex art. 1 c. 496 L. 266/2005), vigente dal 01/01/2027; scheda AdE «Tassazione plusvalenze immobiliari».'
+  },
+
+  comuniAta: ['VICENZA', 'Arzignano'],   // delibera CIPE 87/2003, G.U. n. 40 del 18/02/2004 (provincia di Vicenza: Arzignano, Bassano, Schio, Valdagno, Vicenza)
+  ataFonte: 'Delibera CIPE 13/11/2003 n. 87, G.U. n. 40 del 18/02/2004, Allegato A, Veneto.',
+  emergenzaFonte: 'Ordinanza del Commissario delegato n. 4 del 24/11/2010, Allegato A (alluvione 31/10–02/11/2010; stato di emergenza deliberato il 05/11/2010): tutti i 110 comuni dell\u2019Accordo provincia compresi. Lettura dell\u2019Agenzia delle Entrate: Risposta 160/2023. Cautela: il DL 162/2019 ha riscritto la norma riferendo il quinquennio alla legge di conversione del 2020; letta alla lettera, escluderebbe l\u2019alluvione 2010.'
+};
+
+
+/* Motore di calcolo — funzioni pure, nessun accesso al DOM. Usa DATI (src/dati.js). */
+var Motore = (function () {
+  var D = (typeof DATI !== 'undefined') ? DATI : require('./dati.js');
+  var r2 = function (x) { return Math.round(x * 100) / 100; };
+  var num = function (x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; };
+
+  function superficie(s) {
+    var a = num(s.calpestabile), k = D.superficie;
+    var coeff = a >= 70 ? 1.00 : (a >= 46 ? 1.10 : 1.20);
+    var parti = {
+      calpestabile: a * coeff,
+      garage: num(s.garage) * k.garage,
+      postoAutoComune: num(s.postoAutoComune) * k.postoAutoComune,
+      balconiCantine: num(s.balconiCantine) * k.balconiCantine,
+      scoperta: Math.min(num(s.scoperta), a) * k.scoperta,
+      verdeCondominiale: num(s.verdeCondominiale) * k.verdeCondominiale
+    };
+    var tot = 0; for (var p in parti) tot += parti[p];
+    return { calpestabile: a, coeff: coeff, parti: parti, totale: r2(tot) };
+  }
+
+  function punteggio(p) {
+    var P = D.punteggio;
+    var tipo = P.tipologia[p.tipologia] || 0, eta = P.eta[p.eta] || 0;
+    var n = Math.max(0, Math.min(12, p.accessori | 0)), acc = 0;
+    for (var i = 0; i < P.accessori.length; i++) if (n >= P.accessori[i][0]) { acc = P.accessori[i][1]; break; }
+    var tot = tipo + eta + acc;
+    var sub = tot >= P.soglie.superiore ? 'superiore' : (tot >= P.soglie.medio ? 'medio' : 'inferiore');
+    return { tipo: tipo, eta: eta, accessori: acc, numAccessori: n, totale: tot, subfascia: sub, etaIncerta: p.eta === '16-35' };
+  }
+
+  function classeCitta(sup) {
+    var L = D.citta.limitiClassi;
+    for (var i = 0; i < L.length; i++) if (sup <= L[i]) return i;
+    return 4;
+  }
+
+  function maggiorazione(m) {
+    var M = D.maggiorazioni;
+    var d = M.durata[m.durata] || 0, a = M.arredo[m.arredo] || 0, x = m.art2 ? M.art2 : 0;
+    return { durata: d, arredo: a, art2: x, totale: d + a + x };   // SOMMA delle percentuali
+  }
+
+  function zonaProvincia(comune, thiene) {
+    var C = D.provincia.comuni;
+    for (var z in C) {
+      var sopra = C[z].sopra10k.indexOf(comune) >= 0, sotto = C[z].sotto10k.indexOf(comune) >= 0;
+      if (sopra || sotto) {
+        var chiave = (comune === 'Thiene') ? (thiene === 'periferia' ? 'THIENE_PERIFERIA' : 'THIENE_CENTRO') : z;
+        return { zona: z, chiave: chiave, sopra10k: sopra };
+      }
+    }
+    return null;
+  }
+
+  /* Fascia del canone concordato (contratto agevolato 3+2), mensile. */
+  function fascia(q) {
+    var sup = superficie(q.superficie), pt = punteggio(q.punteggio);
+    var sub = q.subfasciaManuale || pt.subfascia;
+    var mg = maggiorazione(q.maggiorazioni || {});
+    var f = 1 + mg.totale / 100, out = { superficie: sup, punteggio: pt, subfascia: sub, subfasciaManuale: !!q.subfasciaManuale, maggiorazione: mg };
+    if (q.area === 'citta') {
+      var c = classeCitta(sup.totale), v = D.citta.fasce[q.zona][sub][c];
+      var mul = c === 4 ? sup.totale : 1;
+      out.classe = D.citta.classi[c]; out.unita = c === 4 ? 'euro/mq al mese × superficie' : 'canone mensile complessivo';
+      out.valoriTabella = v;
+      out.base = { min: r2(v[0] * mul * f), max: r2(v[1] * mul * f) };
+      var k = D.citta.coeffOsservatoComune;
+      // oltre 120 mq il Comune arrotonda prima l'euro/mq aggiornato a due decimali (prova del 27/12/2026: 4,00–6,28 euro/mq)
+      out.osservato = c === 4 ? { min: r2(r2(v[0] * k) * mul * f), max: r2(r2(v[1] * k) * mul * f) } : { min: r2(v[0] * k * f), max: r2(v[1] * k * f) };
+      out.baseDichiarata = 'base 2019';
+    } else {
+      var zp = zonaProvincia(q.comune, q.thiene);
+      if (!zp) return { errore: 'Comune non presente nell\u2019Accordo provincia' };
+      var w = D.provincia.fasce[zp.chiave][sub];
+      var ki = q.baseProvincia === '2022' ? D.provincia.coeffIstat2022 : 1;
+      out.zona = zp; out.unita = 'euro/mq al mese × superficie'; out.valoriTabella = w;
+      out.base = { min: r2(w[0] * ki * sup.totale * f), max: r2(w[1] * ki * sup.totale * f) };
+      out.baseDichiarata = q.baseProvincia === '2022' ? 'aggiornamento ISTAT 2022 (×1,069)' : 'base 2019';
+    }
+    return out;
+  }
+
+  /* Esito del controllo di un canone contro la fascia. */
+  function controlloFascia(canone, fx) {
+    if (!fx || fx.errore || !(canone > 0)) return { stato: 'nd' };
+    if (canone >= fx.base.min && canone <= fx.base.max) return { stato: 'dentro' };
+    if (fx.osservato && canone >= fx.osservato.min && canone <= fx.osservato.max) return { stato: 'solo-osservato' };
+    return { stato: 'fuori' };
+  }
+
+  function statoComune(area, comune, emergenza) {
+    var ata = area === 'citta' || D.comuniAta.indexOf(comune) >= 0;
+    return { ata: ata, cedolareConcordato10: ata || !!emergenza, motivo: ata ? 'alta tensione abitativa (CIPE)' : (emergenza ? 'stato di emergenza 2010 (interruttore attivo)' : 'nessuna agevolazione di cedolare') };
+  }
+
+  /* Un anno di affitto. regime: 'libero' | 'concordato'. Restituisce entrambe le tassazioni. */
+  function annoAffitto(q) {
+    var F = D.fisco, mesi = Math.max(0, Math.min(12, 12 - (Number(q.mesiSfitto) || 0)));
+    var canone = num(q.canoneMensile), contratto = canone * 12, incassato = canone * mesi;
+    var conc = q.regime === 'concordato', ata = !!q.ata;
+    var renditaRiv = num(q.rendita) * F.rivalutazioneRendita * mesi / 12;
+    // IMU
+    var aliq = num(q.aliquotaImu) / 100, baseImu = num(q.rendita) * F.rivalutazioneRendita * F.moltiplicatoreImu;
+    var imu = baseImu * aliq * (conc ? F.riduzioneImuConcordato : 1);
+    var costi = num(q.condominio) + num(q.manutenzione) + num(q.assicurazione);
+    // cedolare
+    var rateCed = conc ? (q.cedolare10 ? F.cedolareConcordato : F.cedolareLibero) : F.cedolareLibero;
+    var cedolare = Math.max(incassato, renditaRiv) * rateCed;
+    // IRPEF ordinaria
+    var redditoIrpef = Math.max(incassato * F.forfaitIrpef * (conc && ata ? 1 - F.riduzioneAta : 1), renditaRiv);
+    var irpef = redditoIrpef * (num(q.irpefMarginale) / 100);
+    var baseReg = contratto * (conc && ata ? 1 - F.riduzioneAta : 1);
+    var registro = (q.primoAnno ? Math.max(F.registroMinimo, baseReg * F.registro) : baseReg * F.registro) * F.quotaLocatore;
+    var comune = incassato - imu - costi;
+    return {
+      incassato: r2(incassato), contratto: r2(contratto), imu: r2(imu), costi: r2(costi),
+      cedolare: { aliquota: rateCed, imposta: r2(cedolare), netto: r2(comune - cedolare) },
+      irpef: { reddito: r2(redditoIrpef), imposta: r2(irpef), registro: r2(registro), netto: r2(comune - irpef - registro) }
+    };
+  }
+
+  function vendita(q) {
+    var F = D.fisco, v = num(q.valore);
+    var provv = v * num(q.provvigionePct) / 100, costiTx = provv + num(q.altriCosti);
+    var anni = Number(q.anniPossesso);
+    var esente = null;
+    if (q.provenienza === 'successione') esente = 'immobile acquisito per successione';
+    else if (q.abitazionePrincipale) esente = 'abitazione principale del cedente o dei familiari per la maggior parte del periodo';
+    else if (anni >= 5) esente = 'possesso superiore a cinque anni';
+    var plus = esente ? 0 : Math.max(0, v - num(q.costoFiscale));
+    var sost = plus * F.plusvalenza, irp = plus * num(q.irpefMarginale) / 100;
+    return { valore: r2(v), provvigione: r2(provv), costiTransazione: r2(costiTx), esenzione: esente,
+             plusvalenza: r2(plus), sostitutiva: r2(sost), irpef: r2(irp),
+             nettoSostitutiva: r2(v - costiTx - sost), nettoIrpef: r2(v - costiTx - irp) };
+  }
+
+  /* Confronto su orizzonte: primo anno con minimo del registro, anni successivi senza. */
+  function confronto(q) {
+    var anni = q.anni === 10 ? 10 : 5, serie = { libero: [], concordato: [] }, tot = { libero: 0, concordato: 0 };
+    ['libero', 'concordato'].forEach(function (via) {
+      var p = q[via]; if (!p) return;
+      for (var i = 1; i <= anni; i++) {
+        var a = annoAffitto(Object.assign({}, p, { regime: via, primoAnno: i === 1 }));
+        var n = p.tassazione === 'irpef' ? a.irpef.netto : a.cedolare.netto;
+        tot[via] = r2(tot[via] + n); serie[via].push(tot[via]);
+      }
+    });
+    var pareggio = {};
+    ['libero', 'concordato'].forEach(function (via) {
+      var s = serie[via]; pareggio[via] = null;
+      for (var i = 0; i < s.length; i++) if (s[i] >= q.nettoVendita) { pareggio[via] = i + 1; break; }
+      if (pareggio[via] === null && s.length) {
+        var annuo = s.length > 1 ? s[s.length - 1] - s[s.length - 2] : s[0];
+        pareggio[via] = annuo > 0 ? { oltre: true, stima: Math.ceil(s.length + (q.nettoVendita - s[s.length - 1]) / annuo) } : { mai: true };
+      }
+    });
+    return { anni: anni, serie: serie, totali: tot, vendita: q.nettoVendita, pareggio: pareggio };
+  }
+
+  return { superficie: superficie, punteggio: punteggio, classeCitta: classeCitta, maggiorazione: maggiorazione,
+           zonaProvincia: zonaProvincia, fascia: fascia, controlloFascia: controlloFascia, statoComune: statoComune,
+           annoAffitto: annoAffitto, vendita: vendita, confronto: confronto, r2: r2 };
+})();
+
+
+(function () {
+  var D = DATI, M = Motore;
+  var $ = function (id) { return document.getElementById(id); };
+  var n = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
+  var eur = function (x) { return (Math.round(x) ).toLocaleString('it-IT') + ' €'; };
+  var eur2 = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+  var pct = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var NOMI_ZONA = { AZZURRA: 'Azzurra', GIALLA: 'Gialla', ARANCIONE: 'Arancione', VERDE: 'Verde', BIANCA: 'Bianca' };
+
+  var ACC = ['Posto auto coperto o garage interno', 'Posto auto scoperto a uso esclusivo', 'Doppi servizi', 'Soffitta o cantina',
+    'Impianto di raffreddamento o condizionamento', 'Ascensore', 'Elettrodomestici classe A+ o superiore (se arredato o semi-arredato)',
+    'Sistema di sicurezza o antintrusione (anche sola porta blindata)', 'Cancello o basculante elettrico',
+    'Videocitofono o predisposizione internet', 'Terrazze per almeno 5 mq complessivi', 'Doppi vetri o vetrocamera'];
+  $('acc').innerHTML = ACC.map(function (t, i) { return '<label class="choice"><input type="checkbox" name="acc" value="' + i + '"> ' + esc(t) + '</label>'; }).join('');
+
+  // elenco comuni per zona
+  var opt = '<option value="">Scegli il comune</option>';
+  Object.keys(D.provincia.comuni).forEach(function (z) {
+    var c = D.provincia.comuni[z], all = c.sotto10k.concat(c.sopra10k).sort(function (a, b) { return a.localeCompare(b, 'it'); });
+    opt += '<optgroup label="Zona ' + NOMI_ZONA[z] + '">' + all.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</optgroup>';
+  });
+  $('comune').innerHTML = opt;
+
+  function syncArea() {
+    var citta = $('area').value === 'citta';
+    $('w-zona').hidden = !citta; $('w-prov').hidden = citta;
+    var c = $('comune').value;
+    $('w-thiene').hidden = citta || c !== 'Thiene';
+    var ata = !citta && D.comuniAta.indexOf(c) >= 0;
+    $('w-emerg').hidden = citta || ata || !c;
+    var h = '';
+    if (!citta && c) {
+      var zp = M.zonaProvincia(c, $('thiene').value);
+      h = 'Zona ' + NOMI_ZONA[zp.zona] + (zp.sopra10k ? ', sopra 10.000 abitanti' : ', sotto 10.000 abitanti') + '.';
+      if (ata) h += ' Comune ad alta tensione abitativa (' + D.ataFonte + '): cedolare concordato 10% e sconti del 30% su reddito IRPEF e base del registro.';
+      if (D.provincia.avvertenzeComune[c]) h += ' ' + D.provincia.avvertenzeComune[c];
+    }
+    $('h-comune').textContent = h;
+    $('h-emerg').textContent = 'Fonte: ' + D.emergenzaFonte + ' Attivo porta la cedolare del concordato dal 21% al 10%; non dà gli sconti del 30% su IRPEF e registro, riservati ai comuni ad alta tensione abitativa. Spegnilo per tornare al 21%.';
+    if (citta) { setDef('imu-l', D.fisco.imuVicenza.libero); setDef('imu-c', D.fisco.imuVicenza.concordato); $('h-imu').textContent = 'Valori 2026 del Comune di Vicenza, modificabili. Il concordato è poi ridotto al 75% per legge.'; }
+    else { clearDef('imu-l'); clearDef('imu-c'); $('h-imu').textContent = 'Inserisci le aliquote del tuo Comune. Il concordato è poi ridotto al 75% per legge.'; }
+  }
+  function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = v; }
+  function clearDef(id) { var e = $(id); if (!e.dataset.touched) e.value = ''; }
+  ['imu-l', 'imu-c'].forEach(function (id) { $(id).addEventListener('input', function () { this.dataset.touched = '1'; }); });
+  $('area').addEventListener('change', syncArea); $('comune').addEventListener('change', syncArea); $('thiene').addEventListener('change', syncArea);
+  $('eta').addEventListener('change', function () { $('h-eta').hidden = this.value !== '16-35'; });
+  $('pro').addEventListener('change', function () { var s = this.value === 'successione'; $('w-plus').hidden = s; $('w-ap').hidden = s; });
+
+  function richiesta() {
+    var citta = $('area').value === 'citta';
+    var zona = (document.querySelector('input[name=zona]:checked') || {}).value;
+    return {
+      area: citta ? 'citta' : 'provincia', zona: Number(zona), comune: $('comune').value, thiene: $('thiene').value, baseProvincia: $('basep').value,
+      superficie: { calpestabile: n('s-calp'), garage: n('s-gar'), postoAutoComune: n('s-pa'), balconiCantine: n('s-bal'), scoperta: n('s-sco'), verdeCondominiale: n('s-ver') },
+      punteggio: { tipologia: $('tip').value, eta: $('eta').value, accessori: document.querySelectorAll('input[name=acc]:checked').length },
+      subfasciaManuale: $('subm').value || null,
+      maggiorazioni: { durata: Number($('dur').value), arredo: $('arr').value, art2: $('art2').checked }
+    };
+  }
+
+  function aggiornaFascia() {
+    var q = richiesta(); if (!(q.superficie.calpestabile > 0) || (q.area === 'provincia' && !q.comune)) { $('h-fascia').textContent = ''; $('h-punti').textContent = ''; return null; }
+    var fx = M.fascia(q); if (fx.errore) return null;
+    var p = fx.punteggio;
+    $('h-punti').textContent = 'Punteggio ' + p.totale + ' (tipologia ' + p.tipo + ', età ' + p.eta + ', accessori ' + p.accessori + ' su ' + p.numAccessori + ' dotazioni) → ' + p.subfascia + (fx.subfasciaManuale ? '; applicata la correzione manuale: ' + fx.subfascia : '') + '.';
+    var t = 'Fascia ' + fx.baseDichiarata + ': ' + eur2(fx.base.min) + ' – ' + eur2(fx.base.max) + ' al mese';
+    if (fx.osservato) t += '; con il coefficiente osservato sul calcolatore del Comune: ' + eur2(fx.osservato.min) + ' – ' + eur2(fx.osservato.max);
+    $('h-fascia').textContent = t + '.';
+    return fx;
+  }
+  $('f').addEventListener('input', function () { aggiornaFascia(); tri(); });
+  $('f').addEventListener('change', function () { aggiornaFascia(); });
+
+  function tri() {
+    var mq = n('t-mq'), out = [];
+    if (!(mq > 0)) { $('tri-out').innerHTML = ''; return; }
+    var r = function (a, b) { return a > 0 && b > 0 ? eur(a * mq) + ' – ' + eur(b * mq) : 'non inserito'; };
+    out.push('<div class="src"><b>OMI (Agenzia delle Entrate), ultimo semestre:</b> ' + r(n('t-omi1'), n('t-omi2')) + '</div>');
+    out.push('<div class="src"><b>Borsino immobiliare CCIAA Vicenza:</b> ' + r(n('t-bor1'), n('t-bor2')) + '</div>');
+    var a = n('t-ann'), s = n('t-sc');
+    out.push('<div class="src"><b>Prezzo richiesto corretto per lo sconto dichiarato (' + pct(s) + '):</b> ' + (a > 0 ? eur(a * (1 - s / 100) * mq) + ' (richiesto ' + eur(a * mq) + ')' : 'non inserito') + '</div>');
+    $('tri-out').innerHTML = out.join('');
+  }
+
+  function errore(msg, id) {
+    var e = $('err'); e.textContent = msg; e.hidden = false;
+    document.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    if (id) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); }
+  }
+
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault(); $('err').hidden = true;
+    document.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    var q = richiesta();
+    if (q.area === 'provincia' && !q.comune) return errore('Scegli il comune.', 'comune');
+    if (!(q.superficie.calpestabile > 0)) return errore('Inserisci la superficie calpestabile.', 's-calp');
+    if (!(n('rendita') > 0)) return errore('Inserisci la rendita catastale.', 'rendita');
+    if (!(n('cl') > 0)) return errore('Inserisci il canone libero ipotizzato.', 'cl');
+    if (!(n('cc') > 0)) return errore('Inserisci il canone concordato ipotizzato.', 'cc');
+    if (!(n('val') > 0)) return errore('Inserisci il valore di vendita stimato.', 'val');
+    if ($('irpef').value === '') return errore('Inserisci la tua aliquota IRPEF marginale.', 'irpef');
+    if ($('imu-l').value === '' || $('imu-c').value === '') return errore('Inserisci le aliquote IMU del Comune.', $('imu-l').value === '' ? 'imu-l' : 'imu-c');
+    if ($('pro').value !== 'successione' && !$('ap').checked && n('anni') < 5 && !(n('costo') > 0)) return errore('Per il calcolo della plusvalenza inserisci il costo fiscale.', 'costo');
+    render(q);
+  });
+
+  function render(q) {
+    var fx = M.fascia(q), cc = n('cc'), chk = M.controlloFascia(cc, fx);
+    var st = M.statoComune(q.area, q.comune, $('emerg').checked);
+    var comuni = { mesiSfitto: n('sfitto'), rendita: n('rendita'), condominio: n('cond'), manutenzione: n('man'), assicurazione: n('ass'), irpefMarginale: n('irpef'), ata: st.ata };
+    var pl = Object.assign({}, comuni, { canoneMensile: n('cl'), aliquotaImu: n('imu-l'), tassazione: $('tax-l').value });
+    var pc = Object.assign({}, comuni, { canoneMensile: cc, aliquotaImu: n('imu-c'), cedolare10: st.cedolareConcordato10, tassazione: $('tax-c').value });
+    var aL = M.annoAffitto(Object.assign({ regime: 'libero', primoAnno: false }, pl));
+    var aC = M.annoAffitto(Object.assign({ regime: 'concordato', primoAnno: false }, pc));
+    var v = M.vendita({ valore: n('val'), provvigionePct: n('prov'), altriCosti: n('altri'), provenienza: $('pro').value, anniPossesso: n('anni'), abitazionePrincipale: $('ap').checked, costoFiscale: n('costo'), irpefMarginale: n('irpef') });
+    var nettoV = $('tax-v').value === 'irpef' ? v.nettoIrpef : v.nettoSostitutiva;
+    var fuori = chk.stato === 'fuori';
+    var cf = M.confronto({ anni: Number(document.querySelector('input[name=oriz]:checked').value), nettoVendita: nettoV, libero: pl, concordato: fuori ? null : pc });
+    var val = n('val'), h = [];
+
+    // 1. fascia
+    var badge = { dentro: '<span class="pill ok">dentro la fascia ' + esc(fx.baseDichiarata) + '</span>', 'solo-osservato': '<span class="pill mid">fuori dalla base 2019, dentro il valore osservato sul calcolatore del Comune</span>', fuori: '<span class="pill ko">fuori fascia</span>' }[chk.stato] || '';
+    h.push('<h2>Canone concordato: fascia dell’Accordo</h2><p class="kicker">' + (q.area === 'citta' ? 'Vicenza città, Zona ' + q.zona : esc(q.comune) + ', zona ' + NOMI_ZONA[fx.zona.zona]) + ' · subfascia ' + fx.subfascia + (fx.classe ? ' · classe ' + fx.classe : '') + '</p>');
+    h.push('<span class="big">' + eur2(fx.base.min) + ' – ' + eur2(fx.base.max) + ' <small style="font-size:16px">al mese</small></span>');
+    h.push('<p class="sheet-note">Valori ' + esc(fx.baseDichiarata) + ', ' + esc(fx.unita) + ', superficie convenzionale ' + fx.superficie.totale.toLocaleString('it-IT') + ' mq (coefficiente ' + fx.superficie.coeff.toLocaleString('it-IT', { minimumFractionDigits: 2 }) + '), maggiorazioni +' + fx.maggiorazione.totale + '% sommate.');
+    if (fx.osservato) h.push(' Con il coefficiente 1,14256 osservato sul calcolatore del Comune di Vicenza (origine non documentata): ' + eur2(fx.osservato.min) + ' – ' + eur2(fx.osservato.max) + '.');
+    h.push('</p><p class="sheet-note">Canone ipotizzato ' + eur2(cc) + ': ' + badge + '</p>');
+    if (fuori) h.push('<p class="sheet-note"><strong>Il canone è fuori dalla fascia: un contratto così non è un concordato e non ha le agevolazioni. La via concordato è esclusa dal confronto finché non correggi il canone.</strong></p>');
+
+    // 2. netti annui
+    var rend = function (x) { return val > 0 ? pct(x / val * 100) : '—'; };
+    var riga = function (lbl, a, b, c, d, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lbl + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + d + '</td></tr>'; };
+    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + ' mesi di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
+    h.push('<div class="tbl-wrap"><table><thead><tr><th></th><th>Libero · cedolare</th><th>Libero · IRPEF</th><th>Concordato · cedolare</th><th>Concordato · IRPEF</th></tr></thead><tbody>');
+    h.push(riga('Canone incassato', eur(aL.incassato), eur(aL.incassato), eur(aC.incassato), eur(aC.incassato)));
+    h.push(riga('Imposte sul canone', eur(aL.cedolare.imposta) + '<small>' + pct(aL.cedolare.aliquota * 100) + '</small>', eur(aL.irpef.imposta) + '<small>su ' + eur(aL.irpef.reddito) + '</small>', eur(aC.cedolare.imposta) + '<small>' + pct(aC.cedolare.aliquota * 100) + '</small>', eur(aC.irpef.imposta) + '<small>su ' + eur(aC.irpef.reddito) + (st.ata ? ', reddito −30%' : '') + '</small>'));
+    h.push(riga('Registro, tua metà', '—', eur(aL.irpef.registro), '—', eur(aC.irpef.registro) + (st.ata ? '<small>base 70%</small>' : '')));
+    h.push(riga('IMU', eur(aL.imu), eur(aL.imu), eur(aC.imu) + '<small>ridotta al 75%</small>', eur(aC.imu) + '<small>ridotta al 75%</small>'));
+    h.push(riga('Costi ricorrenti', eur(aL.costi), eur(aL.costi), eur(aC.costi), eur(aC.costi)));
+    h.push(riga('Netto annuo', eur(aL.cedolare.netto), eur(aL.irpef.netto), fuori ? '—' : eur(aC.cedolare.netto), fuori ? '—' : eur(aC.irpef.netto), 'strong'));
+    h.push(riga('Rendimento netto sul valore di vendita', rend(aL.cedolare.netto), rend(aL.irpef.netto), fuori ? '—' : rend(aC.cedolare.netto), fuori ? '—' : rend(aC.irpef.netto)));
+    h.push('</tbody></table></div><p class="sheet-note">Cedolare concordato: ' + esc(st.motivo) + '. Con la cedolare il canone non si aggiorna all’ISTAT per la durata dell’opzione.</p>');
+
+    // 3. vendita
+    h.push('<h2>Vendita: netto una tantum</h2><div class="tbl-wrap"><table><tbody>');
+    h.push('<tr><td>Valore di vendita stimato (tua ipotesi)</td><td>' + eur(v.valore) + '</td></tr>');
+    h.push('<tr><td>Provvigione agenzia</td><td>− ' + eur(v.provvigione) + '</td></tr><tr><td>Altri costi di vendita</td><td>− ' + eur(v.costiTransazione - v.provvigione) + '</td></tr>');
+    if (v.esenzione) h.push('<tr><td>Plusvalenza</td><td>non tassata<small>' + esc(v.esenzione) + '</small></td></tr>');
+    else h.push('<tr><td>Plusvalenza tassabile</td><td>' + eur(v.plusvalenza) + '</td></tr><tr><td>Imposta sostitutiva 26% / IRPEF ordinaria</td><td>− ' + eur(v.sostitutiva) + ' / − ' + eur(v.irpef) + '</td></tr>');
+    h.push('<tr class="strong"><td>Netto (sostitutiva / IRPEF)</td><td>' + eur(v.nettoSostitutiva) + (v.esenzione ? '' : ' / ' + eur(v.nettoIrpef)) + '</td></tr></tbody></table></div>');
+
+    // 4. confronto
+    var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, cf.totali.concordato, 1);
+    var bar = function (cls, lbl, x) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + Math.max(0, x / max * 100).toFixed(1) + '%"></span></span><span>' + eur(x) + '</span></div>'; };
+    h.push('<h2>Confronto su ' + N + ' anni</h2><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
+    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV) + bar('', 'Affitto libero', cf.totali.libero) + (fuori ? '' : bar('c', 'Affitto concordato', cf.totali.concordato)) + '</div>');
+    var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
+    h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
+    h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
+    if (!fuori) h.push('<tr><td>Concordato</td>' + cf.serie.concordato.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
+    h.push('</tbody></table></div>');
+    h.push('<p class="sheet-note">Pareggio indicativo con il netto della vendita: libero ' + pg(cf.pareggio.libero) + (fuori ? '' : '; concordato ' + pg(cf.pareggio.concordato)) + '. Il pareggio confronta solo i flussi: con l’affitto l’immobile resta di tua proprietà, e il suo valore futuro, i costi straordinari e il rendimento della somma incassata vendendo non sono stimati.</p>');
+
+    // 5. ipotesi e fonti
+    h.push('<h2>Ipotesi e fonti</h2><ul class="list">');
+    [ 'Fasce: ' + (q.area === 'citta' ? D.citta.fonte : D.provincia.fonte),
+      q.area === 'citta' ? D.citta.coeffOsservatoFonte : (q.baseProvincia === '2022' ? D.provincia.coeffIstat2022Fonte : 'Base 2019, senza aggiornamenti ISTAT.'),
+      'Protocolli integrativi del 10/07/2024 (città e provincia): prorogano gli Accordi fino al nuovo decreto ministeriale e non modificano le fasce.',
+      'Cedolare: ' + D.fisco.cedolareFonte + ' ' + (q.area === 'provincia' && !st.ata ? D.emergenzaFonte : D.ataFonte),
+      'Registro: ' + D.fisco.registroFonte + ' Bollo (16 € ogni 4 facciate, per copia) a carico del conduttore salvo patto diverso: non conteggiato.',
+      'IMU: base rendita × 1,05 × 160. ' + (q.area === 'citta' ? D.fisco.imuVicenza.fonte : 'Aliquote inserite dall’utente.') + ' Riduzione al 75% per il concordato (art. 1 c. 760 L. 160/2019).',
+      'Plusvalenza: ' + D.fisco.plusvalenzaFonte,
+      'IRPEF: aliquota marginale indicata dall’utente, applicata al reddito (95% del canone, ridotto di un ulteriore 30% solo per il concordato nei comuni ad alta tensione abitativa) o alla rendita rivalutata, se maggiore.',
+      D.fisco.regime2027.nota + ' Le aliquote del 5% e dell’1% non sono applicate.',
+      'Parametri verificati il ' + D.verificatoIl + '.' ].forEach(function (t) { h.push('<li>' + esc(t) + '</li>'); });
+    h.push('</ul>');
+
+    var r = $('res'); r.innerHTML = h.join(''); r.hidden = false;
+    r.classList.remove('reveal'); void r.offsetWidth; r.classList.add('reveal');
+    r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  syncArea();
+
+  // Altezza dinamica nell'iframe — stesso protocollo delle utility pubblicate
+  (function () {
+    if (window.parent === window) return;
+    var last = 0;
+    var send = function () {
+      var height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height && height !== last) { last = height; window.parent.postMessage({ source: 'gb-calcolatore', type: 'height', height: height }, '*'); }
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+    window.addEventListener('load', send); send();
+  })();
+})();
+
+</script>
+</body>
+</html>
