@@ -35,7 +35,14 @@ Esito: 21/21 celle concordano (7 zone × 3 subfasce, min e max). La tabella `fas
    | Verde | 24 (da Arsiero a Zugliano) | 24, stessi estremi | 0 | 0 |
    | Bianca | 6 | 6, nomi identici | 0 | 0 |
 
-   Unica differenza: Vicenza, che nel Progetto 2 è esclusa. Limite del riscontro: per Gialla a), Arancione a) e Verde a) il file dati riporta solo il conteggio e gli estremi dell'elenco, non i singoli nomi. Per quei 67 comuni concordano quindi il numero e il primo e l'ultimo nome. Il riscontro nome per nome si chiude trascrivendo i tre elenchi completi.
+   La differenza sostanziale è una sola: Vicenza, che il Progetto 2 esclude.
+
+   **Riscontro voce per voce completo (passo 3).** I 67 comuni sotto 10.000 abitanti di Gialla, Arancione e Verde sono stati confrontati nome per nome tra `dati-elenchi-comuni-sotto10000.md` e il calcolatore (`node tests/riscontro-comuni.mjs <calcolatore>`):
+   - Arancione 21/21 e Verde 24/24: nessuna differenza.
+   - Gialla 22/22: una differenza di sola grafia. Il PDF scrive «San Vito Leguzzano», il calcolatore «San Vito di Leguzzano». Zona e classe di popolazione coincidono, quindi la divergenza è nominale, non di classificazione. Nel Progetto 2 il comune compare con la grafia del PDF e la forma «San Vito di Leguzzano» resta ricercabile.
+
+   **Esito:** l'elenco dei comuni del Progetto 2, con 110 comuni, è interamente verificato contro il PDF. Nessuna parte dell'elenco viene più presa dal calcolatore come fonte operativa.
+
 6. **Thiene.** È tra i comuni Gialla >10k sia nel PDF sia nel calcolatore. I valori di centro e periferia concordano con l'All. 1. Il confine tra centro e periferia non è definito, quindi lo sceglie l'utente, con un'avvertenza.
 
 ## B. Città di Vicenza
