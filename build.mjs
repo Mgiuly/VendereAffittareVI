@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const strip = s => s.replace(/^if \(typeof module.*$/m, '');
 const html = readFileSync('src/pagina.html', 'utf8')
   .replace('/*DATI*/', () => strip(readFileSync('src/dati.js', 'utf8')))
+  .replace('/*STRADARIO*/', () => strip(readFileSync('src/stradario.js', 'utf8')))
   .replace('/*MOTORE*/', () => strip(readFileSync('src/motore.js', 'utf8')))
   .replace('/*UI*/', () => readFileSync('src/ui.js', 'utf8'));
 writeFileSync('vendere-o-affittare.html', html);

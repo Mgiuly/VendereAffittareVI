@@ -23,6 +23,39 @@
   });
   $('comune').innerHTML = opt;
 
+  // stradario della città (Allegato 1.b): via solo dall'elenco, nessuna zona preselezionata
+  $('vie').innerHTML = M.elencoVie().map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
+  var zonaElenco = null;   // esito dell'ultima ricerca via + civico
+  function radioZona(z) { document.querySelectorAll('input[name=zona]').forEach(function (r) { r.checked = Number(r.value) === z; }); }
+  function zonaScelta() { var r = document.querySelector('input[name=zona]:checked'); return r ? Number(r.value) : null; }
+  function syncZona() {
+    var via = $('via').value, civ = $('civ').value.trim(), h = '', auto = zonaElenco;
+    zonaElenco = null;
+    if (via) {
+      var r = M.zonaDaIndirizzo(via, civ);
+      if (r.esito === 'trovato') {
+        zonaElenco = r.zona; var x = r.righe[0];
+        h = 'Zona ' + r.zona + ' secondo l’Allegato 1.b, pagina stampata ' + x.paginaStampata + ' (PDF ' + x.paginaPdf + '): ' + x.indirizzo + ' ' + x.da + '–' + x.a + '.';
+      } else if (r.esito === 'via-non-trovata') h = 'Via non presente nell’elenco dell’Allegato 1.b: scegline una dall’elenco oppure indica la zona a mano.';
+      else if (r.esito === 'civico-non-valido') h = civ ? 'Civico non valido: scrivi il numero, con l’eventuale lettera (es. 85B).' : 'Inserisci il numero civico.';
+      else if (r.esito === 'civico-fuori-intervallo') h = 'Il civico ' + civ + ' non compare negli intervalli dell’Allegato 1.b per ' + via + ': indica la zona a mano.';
+      else if (r.esito === 'ambiguo') h = 'L’elenco assegna questo civico a più zone (' + r.zone.join(', ') + '): ' + r.righe.map(function (x) { return 'zona ' + x.zona + ', ' + x.da + '–' + x.a + ', PDF ' + x.paginaPdf; }).join('; ') + '. Indica la zona a mano.';
+    }
+    if (zonaElenco) radioZona(zonaElenco);
+    else if (auto && zonaScelta() === auto) radioZona(null);   // la zona messa dall'elenco non resta selezionata senza riscontro
+    $('h-zona').textContent = h;
+    syncAvviso();
+  }
+  function syncAvviso() {
+    var z = zonaScelta(), w = $('w-zona-man');
+    if (zonaElenco && z === zonaElenco) { w.hidden = true; return; }
+    w.hidden = false;
+    w.textContent = zonaElenco && z ? 'Hai scelto la Zona ' + z + ', ma l’Allegato 1.b indica la Zona ' + zonaElenco + ' per questo indirizzo.'
+      : 'La zona va verificata sull’elenco stradale dell’Allegato 1.b dell’Accordo (via e numero civico): qui è una tua scelta.';
+  }
+  $('via').addEventListener('input', syncZona); $('civ').addEventListener('input', syncZona);
+  document.querySelectorAll('input[name=zona]').forEach(function (r) { r.addEventListener('change', syncAvviso); });
+
   function syncArea() {
     var citta = $('area').value === 'citta';
     $('w-zona').hidden = !citta; $('w-prov').hidden = citta;
@@ -63,7 +96,7 @@
 
   function aggiornaFascia() {
     var q = richiesta(); if (!(q.superficie.calpestabile > 0) || (q.area === 'provincia' && !q.comune)) { $('h-fascia').textContent = ''; $('h-punti').textContent = ''; return null; }
-    var fx = M.fascia(q); if (fx.errore) return null;
+    var fx = M.fascia(q); if (fx.errore) { $('h-fascia').textContent = ''; $('h-punti').textContent = ''; return null; }
     var p = fx.punteggio;
     $('h-punti').textContent = 'Punteggio ' + p.totale + ' (tipologia ' + p.tipo + ', età ' + p.eta + ', accessori ' + p.accessori + ' su ' + p.numAccessori + ' dotazioni) → ' + p.subfascia + (fx.subfasciaManuale ? '; applicata la correzione manuale: ' + fx.subfascia : '') + '.';
     var t = 'Fascia ' + fx.baseDichiarata + ': ' + eur2(fx.base.min) + ' – ' + eur2(fx.base.max) + ' al mese';
@@ -95,6 +128,7 @@
     ev.preventDefault(); $('err').hidden = true;
     document.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
     var q = richiesta();
+    if (q.area === 'citta' && !q.zona) return errore('Indica la zona della città: scegli via e civico dall’elenco oppure la zona a mano.', $('via').value ? 'civ' : 'via');
     if (q.area === 'provincia' && !q.comune) return errore('Scegli il comune.', 'comune');
     if (!(q.superficie.calpestabile > 0)) return errore('Inserisci la superficie calpestabile.', 's-calp');
     if (!(n('rendita') > 0)) return errore('Inserisci la rendita catastale.', 'rendita');

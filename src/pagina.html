@@ -46,7 +46,10 @@ legend+*{clear:both}
 .field+.field{margin-top:var(--space-2)}
 .grid2 .field+.field{margin-top:0}
 .field>label,.choices-label{display:block;margin-bottom:6px;font-weight:600;font-size:13.5px}
-.field input[type=number],.field select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-field);font:inherit;font-size:16px;color:var(--white);background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.field input[type=number],.field input[type=text],.field select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-field);font:inherit;font-size:16px;color:var(--white);background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+#w-zona,#w-zona>.field+.field,#w-zona>p+.field{margin-top:var(--space-2)}
+#h-zona:empty{display:none}
+#h-zona{margin-top:6px}
 .field select option,.field select optgroup{color:#1B2733;background:#fff}
 .field input:hover,.field select:hover{border-color:rgba(255,255,255,.55)}
 .field input:focus,.field select:focus{border-color:var(--mint);outline:none;box-shadow:var(--shadow-focus)}
@@ -116,14 +119,27 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <label for="area">Dove si trova</label>
       <select id="area"><option value="citta">Vicenza città</option><option value="provincia">Comune della provincia</option></select>
     </div>
-    <div class="field" id="w-zona">
-      <span class="choices-label" id="l-zona">Zona dell’Accordo (città)</span>
-      <div class="choices" role="radiogroup" aria-labelledby="l-zona">
-        <label class="choice"><input type="radio" name="zona" value="1"> Zona 1 — centro</label>
-        <label class="choice"><input type="radio" name="zona" value="2" checked> Zona 2</label>
-        <label class="choice"><input type="radio" name="zona" value="3"> Zona 3</label>
+    <div id="w-zona">
+      <div class="field">
+        <label for="via">Via (elenco dell’Allegato 1.b)</label>
+        <input type="text" id="via" list="vie" autocomplete="off" spellcheck="false" placeholder="es. CONTRA' SAN FRANCESCO">
+        <datalist id="vie"></datalist>
+        <span class="hint">Scegli dall’elenco: le 1.103 vie sono scritte come nell’Allegato 1.b (contrà come «CONTRA'», iniziali del nome dopo il cognome). Un testo che non è nell’elenco non viene cercato.</span>
       </div>
-      <span class="warn">La zona va verificata sull’elenco stradale dell’Allegato 1.b dell’Accordo (via e numero civico): qui è una tua scelta.</span>
+      <div class="field">
+        <label for="civ">Numero civico</label>
+        <input type="text" id="civ" inputmode="text" autocomplete="off" placeholder="es. 72 o 85B">
+      </div>
+      <p class="hint" id="h-zona" aria-live="polite"></p>
+      <div class="field">
+        <span class="choices-label" id="l-zona">Zona dell’Accordo (città)</span>
+        <div class="choices" role="radiogroup" aria-labelledby="l-zona">
+          <label class="choice"><input type="radio" name="zona" value="1"> Zona 1 — centro</label>
+          <label class="choice"><input type="radio" name="zona" value="2"> Zona 2</label>
+          <label class="choice"><input type="radio" name="zona" value="3"> Zona 3</label>
+        </div>
+        <span class="warn" id="w-zona-man">La zona va verificata sull’elenco stradale dell’Allegato 1.b dell’Accordo (via e numero civico): qui è una tua scelta.</span>
+      </div>
     </div>
     <div id="w-prov" hidden>
       <div class="field">
@@ -294,6 +310,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 
 <script>
 /*DATI*/
+/*STRADARIO*/
 /*MOTORE*/
 /*UI*/
 </script>

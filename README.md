@@ -14,13 +14,16 @@ I risultati sono indicativi, fondati sulle ipotesi inserite dall'utente. Non son
 |---|---|
 | `vendere-o-affittare.html` | File da pubblicare. È generato: non modificarlo a mano. |
 | `src/dati.js` | Blocco dati: fasce, comuni, parametri fiscali, ciascuno con fonte e data. |
+| `src/stradario.js` | Elenco stradale della città (Allegato 1.b, 2.167 righe), generato da `tools/stradario.mjs` a partire da `fonti/zonizzazione/zonizzazione-vicenza.csv`: non modificarlo a mano. Fonti e casi dubbi in `fonti/zonizzazione/FONTI-zonizzazione.md`. |
 | `src/motore.js` | Funzioni di calcolo pure, usate sia dalla pagina sia dai test. |
 | `src/ui.js`, `src/pagina.html` | Interfaccia e modello della pagina. |
 | `build.mjs` | Assembla il file unico. Si blocca se trova riferimenti esterni diversi da Google Fonts o la frase «valutazione gratuita». |
-| `tests/` | `casi.mjs` (casi di accettazione), `riscontro-citta.mjs` (90/90 celle), `riscontro-comuni.mjs` (110/110 comuni: `src/dati.js` contro le trascrizioni del PDF; senza argomenti). |
+| `tests/` | `casi.mjs` (casi di accettazione), `riscontro-citta.mjs` (90/90 celle), `riscontro-comuni.mjs` (110/110 comuni: `src/dati.js` contro le trascrizioni del PDF; senza argomenti), `stradario.mjs` (ricerca via + civico → zona, 43 controlli). |
 | `verifica/divergenze.md` | Riscontri e divergenze, elencate una per una. |
 
-Comandi: `node build.mjs`, poi `node tests/casi.mjs` e `node tests/riscontro-citta.mjs`.
+Comandi: `node tools/stradario.mjs` (solo se cambia il CSV dello stradario), `node build.mjs`, poi `node tests/casi.mjs`, `node tests/riscontro-citta.mjs`, `node tests/riscontro-comuni.mjs` e `node tests/stradario.mjs`.
+
+**Zona della città.** Si sceglie la via dall'elenco delle 1.103 vie dell'Allegato 1.b (solo valori dell'elenco, nessun confronto approssimativo) e si scrive il civico: la zona viene selezionata con la riga e la pagina di riferimento. Nessuna zona è preselezionata. Se la via non è nell'elenco, il civico è fuori dagli intervalli o (caso oggi inesistente) cade in più zone, si torna alla scelta manuale con avvertenza. Corrispondenza dei codici 01/02/03 con Zona 1/2/3: Titolo A punti 2–3, All. 1.a p. 11, All. 2 p. 54 (numerazione identica; non c'è una frase che li equipari).
 
 Il solo riferimento esterno è Google Fonts (Montserrat 600/700, Open Sans), come nelle utility già pubblicate: è un'eccezione approvata da Marco. In iframe la pagina aggiunge la classe `embedded`, che nasconde eyebrow e H1, e invia `postMessage({source:'gb-calcolatore', type:'height', height})`.
 

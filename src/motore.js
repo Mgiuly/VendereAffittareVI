@@ -1,6 +1,7 @@
 /* Motore di calcolo — funzioni pure, nessun accesso al DOM. Usa DATI (src/dati.js). */
 var Motore = (function () {
   var D = (typeof DATI !== 'undefined') ? DATI : require('./dati.js');
+  var S = (typeof STRADARIO !== 'undefined') ? STRADARIO : require('./stradario.js');
   var r2 = function (x) { return Math.round(x * 100) / 100; };
   var num = function (x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; };
 
@@ -53,6 +54,39 @@ var Motore = (function () {
     return null;
   }
 
+  /* Zona della città da via e civico, sull'Allegato 1.b (src/stradario.js).
+     La via è uno degli indirizzi dell'elenco, come stampati: niente confronto approssimativo.
+     Civico: numero con eventuale lettera (es. 85B). Una riga vale se il civico è nell'intervallo e,
+     se gli estremi hanno la stessa parità, se ha quella parità; estremi misti valgono per pari e dispari.
+     Eccezione: «0002O» di VIA PARINI G. è un refuso dell'originale (decisione Muse 27/12/2026) e vale 0002. */
+  var indiceVie = null;
+  function vie() {
+    if (!indiceVie) { indiceVie = {}; S.righe.forEach(function (r) { (indiceVie[r[1]] = indiceVie[r[1]] || []).push(r); }); }
+    return indiceVie;
+  }
+  function civicoAllegato(c) {
+    var m = /^(\d{4})([A-Z]?)$/.exec(c); if (!m) return null;
+    return [Number(m[1]), c === '0002O' ? '' : m[2]];
+  }
+  function cmpCivico(a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0); }
+  function elencoVie() { return Object.keys(vie()).sort(function (a, b) { return a.localeCompare(b, 'it'); }); }
+  function zonaDaIndirizzo(via, civico) {
+    var righe = vie()[via];
+    if (!righe) return { esito: 'via-non-trovata' };
+    var m = /^\s*(\d{1,4})\s*\/?\s*([A-Za-z]?)\s*$/.exec(String(civico == null ? '' : civico));
+    if (!m || Number(m[1]) === 0) return { esito: 'civico-non-valido' };
+    var c = [Number(m[1]), m[2].toUpperCase()], par = c[0] % 2;
+    var hit = righe.filter(function (r) {
+      var d = civicoAllegato(r[3]), a = civicoAllegato(r[4]);
+      if (cmpCivico(d, c) > 0 || cmpCivico(c, a) > 0) return false;
+      return d[0] % 2 !== a[0] % 2 || d[0] % 2 === par;
+    }).map(function (r) { return { zona: Number(r[0]), indirizzo: r[1], da: r[3], a: r[4], paginaPdf: r[5], paginaStampata: r[5] - 11 }; });
+    if (!hit.length) return { esito: 'civico-fuori-intervallo' };
+    var zone = hit.map(function (h) { return h.zona; }).filter(function (z, i, a) { return a.indexOf(z) === i; });
+    if (zone.length > 1) return { esito: 'ambiguo', zone: zone, righe: hit };
+    return { esito: 'trovato', zona: zone[0], righe: hit };
+  }
+
   /* Fascia del canone concordato (contratto agevolato 3+2), mensile. */
   function fascia(q) {
     var sup = superficie(q.superficie), pt = punteggio(q.punteggio);
@@ -60,6 +94,7 @@ var Motore = (function () {
     var mg = maggiorazione(q.maggiorazioni || {});
     var f = 1 + mg.totale / 100, out = { superficie: sup, punteggio: pt, subfascia: sub, subfasciaManuale: !!q.subfasciaManuale, maggiorazione: mg };
     if (q.area === 'citta') {
+      if (!D.citta.fasce[q.zona]) return { errore: 'Zona della città non scelta' };
       var c = classeCitta(sup.totale), v = D.citta.fasce[q.zona][sub][c];
       var mul = c === 4 ? sup.totale : 1;
       out.classe = D.citta.classi[c]; out.unita = c === 4 ? 'euro/mq al mese × superficie' : 'canone mensile complessivo';
@@ -159,7 +194,7 @@ var Motore = (function () {
   }
 
   return { superficie: superficie, punteggio: punteggio, classeCitta: classeCitta, maggiorazione: maggiorazione,
-           zonaProvincia: zonaProvincia, fascia: fascia, controlloFascia: controlloFascia, statoComune: statoComune,
+           zonaProvincia: zonaProvincia, zonaDaIndirizzo: zonaDaIndirizzo, elencoVie: elencoVie, fascia: fascia, controlloFascia: controlloFascia, statoComune: statoComune,
            annoAffitto: annoAffitto, vendita: vendita, confronto: confronto, r2: r2 };
 })();
 if (typeof module !== 'undefined') module.exports = Motore;
