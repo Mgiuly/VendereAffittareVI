@@ -64,9 +64,27 @@ La concordanza conferma la trascrizione. Non conferma la vigenza: restano fuori 
 - Zonizzazione: l'All. 1.b non è trascritto, quindi la zona resta una scelta dell'utente con avvertenza.
 - All. 3, età 16–35 anni: il punteggio è incerto. Il calcolatore della provincia usa 1 punto, ma quel valore viene dall'Accordo della provincia e non vale come riscontro per la città.
 
-## C. Riscontro aggiuntivo `ConvenienzaConcordato`
+## C. Riscontro aggiuntivo `ConvenienzaConcordato` (passo 4)
 
-Da eseguire al passo 4, sui calcoli libero contro concordato.
+Fonte: `Mgiuly/ConvenienzaConcordato`, file `Concordato vs Libero.html`. Ne ho letto la logica e non l'ho copiata.
+
+| Voce | ConvenienzaConcordato | Progetto 2 | Motivo |
+|---|---|---|---|
+| Base IMU | rendita × 1,05 × 160 | identica | concorda |
+| IMU concordato | aliquota agevolata × 0,75 | identica | concorda |
+| Cedolare concordato | 10% sempre | 10% solo a Vicenza città, Arzignano o con l'interruttore dell'emergenza; altrimenti 21% | art. 3 c. 2 D.Lgs. 23/2011 (D.5) |
+| Riduzione IRPEF del 30% | sempre sul concordato | solo nei comuni ad alta tensione abitativa | art. 8 L. 431/1998 (D.5) |
+| IRPEF | scaglioni 23/35/43% su un reddito inserito | aliquota marginale inserita dall'utente | specifica, punto 4: nessun valore presunto |
+| Registro, sfitto, costi | assenti | presenti | specifica, funzioni 3–4 |
+| Rendita contro canone | non considerata | base = maggiore tra canone e rendita rivalutata | Guida affitti AdE |
+
+## E. Scelte di calcolo del passo 4 da segnalare
+
+1. **Coefficiente 1,10/1,20 sulla sola calpestabile.** Il testo (Titolo A, punto 7, città e provincia) lo applica solo alla lettera a). `CanoneConcordatoVI` lo applica invece all'intera superficie convenzionale, accessori compresi: `fasciaMinMq * coeffArea * superficieUtile`. È una divergenza: il Progetto 2 segue il testo. Esempio: 50 mq calpestabili + garage di 20 mq. Testo: 50 × 1,10 + 10 = 65 mq. Calcolatore pubblicato: (50 + 10) × 1,10 = 66 mq.
+2. **Punteggio della provincia.** L'Allegato 2 (p. 15 del PDF provincia) non è trascritto. Il punteggio usa lo schema codificato in `CanoneConcordatoVI`, identico all'Allegato 3 della città: fonte operativa dichiarata, non riscontrata sulla scansione.
+3. **Coefficiente osservato della città: precisione.** Con 1,14256 i valori del Comune si riproducono entro un centesimo. Tre celle su tredici differiscono di 0,01 € (per esempio 418,18 contro 418,17). Nessun coefficiente unico riproduce tutti i valori al centesimo, segno probabile di aggiornamenti annui a catena con arrotondamenti intermedi. Oltre 120 mq il Comune arrotonda prima l'euro/mq a due decimali, e il motore lo replica.
+4. **Fuori dall'ambito della pagina:** contratti transitori e per studenti, locazione parziale, regime del Superbonus. La pagina copre il solo contratto agevolato 3+2.
+
 
 ## D. Passo 3 — esiti della verifica (27/12/2026), con stop
 

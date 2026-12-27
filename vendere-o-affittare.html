@@ -77,7 +77,8 @@ details.box summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44p
 .results h2:first-child{padding-top:0;border-top:0}
 .kicker{margin:0;font-family:var(--font-display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal)}
 .big{display:block;margin:6px 0 var(--space-1);font-family:var(--font-display);font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--sheet-text);font-variant-numeric:tabular-nums}
-.sheet-note{margin:0 0 var(--space-2);font-size:14px}
+.sheet-note{margin:0 0 var(--space-2);font-size:14px;overflow-wrap:anywhere}
+.results,.container{min-width:0;max-width:100%}
 .pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:700}
 .pill.ok{background:#DCFCE7;color:#14532D}.pill.ko{background:#FEE2E2;color:#7F1D1D}.pill.mid{background:#FEF3C7;color:#78350F}
 .tbl-wrap{overflow-x:auto;margin:0 0 var(--space-2)}
@@ -89,11 +90,11 @@ tr.strong td{font-weight:700;color:var(--sheet-text)}
 td small{display:block;color:var(--sheet-muted);font-weight:400}
 .bars{display:grid;gap:var(--space-1);margin:var(--space-2) 0}
 .bar{display:grid;grid-template-columns:150px 1fr auto;gap:var(--space-1);align-items:center;font-size:13.5px}
-.bar .track{height:14px;background:var(--sheet-soft);border-radius:var(--radius-pill);overflow:hidden}
-.bar .fill{height:100%;background:var(--teal);border-radius:var(--radius-pill)}
+.bar .track{display:block;height:14px;background:var(--sheet-soft);border-radius:var(--radius-pill);overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--teal);border-radius:var(--radius-pill)}
 .bar.v .fill{background:var(--sheet-text)}.bar.c .fill{background:#32D296}
 @media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/-1;order:3}}
-.list{margin:0;padding-left:20px;font-size:13.5px}.list li+li{margin-top:6px}
+.list{margin:0;padding-left:20px;font-size:13.5px;overflow-wrap:anywhere}.list li+li{margin-top:6px}
 .results :focus-visible{outline-color:var(--teal)}
 </style>
 </head>
@@ -562,8 +563,9 @@ var Motore = (function () {
   var D = DATI, M = Motore;
   var $ = function (id) { return document.getElementById(id); };
   var n = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
-  var eur = function (x) { return (Math.round(x) ).toLocaleString('it-IT') + ' €'; };
-  var eur2 = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+  var grp = function (s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var eur = function (x) { var r = Math.round(x); return (r < 0 ? '−' : '') + grp(String(Math.abs(r))) + ' €'; };
+  var eur2 = function (x) { var p = Math.abs(x).toFixed(2).split('.'); return (x < 0 ? '−' : '') + grp(p[0]) + ',' + p[1] + ' €'; };
   var pct = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var NOMI_ZONA = { AZZURRA: 'Azzurra', GIALLA: 'Gialla', ARANCIONE: 'Arancione', VERDE: 'Verde', BIANCA: 'Bianca' };
@@ -692,7 +694,7 @@ var Motore = (function () {
     // 2. netti annui
     var rend = function (x) { return val > 0 ? pct(x / val * 100) : '—'; };
     var riga = function (lbl, a, b, c, d, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lbl + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + d + '</td></tr>'; };
-    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + ' mesi di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
+    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
     h.push('<div class="tbl-wrap"><table><thead><tr><th></th><th>Libero · cedolare</th><th>Libero · IRPEF</th><th>Concordato · cedolare</th><th>Concordato · IRPEF</th></tr></thead><tbody>');
     h.push(riga('Canone incassato', eur(aL.incassato), eur(aL.incassato), eur(aC.incassato), eur(aC.incassato)));
     h.push(riga('Imposte sul canone', eur(aL.cedolare.imposta) + '<small>' + pct(aL.cedolare.aliquota * 100) + '</small>', eur(aL.irpef.imposta) + '<small>su ' + eur(aL.irpef.reddito) + '</small>', eur(aC.cedolare.imposta) + '<small>' + pct(aC.cedolare.aliquota * 100) + '</small>', eur(aC.irpef.imposta) + '<small>su ' + eur(aC.irpef.reddito) + (st.ata ? ', reddito −30%' : '') + '</small>'));

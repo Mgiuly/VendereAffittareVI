@@ -2,8 +2,9 @@
   var D = DATI, M = Motore;
   var $ = function (id) { return document.getElementById(id); };
   var n = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
-  var eur = function (x) { return (Math.round(x) ).toLocaleString('it-IT') + ' €'; };
-  var eur2 = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+  var grp = function (s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var eur = function (x) { var r = Math.round(x); return (r < 0 ? '−' : '') + grp(String(Math.abs(r))) + ' €'; };
+  var eur2 = function (x) { var p = Math.abs(x).toFixed(2).split('.'); return (x < 0 ? '−' : '') + grp(p[0]) + ',' + p[1] + ' €'; };
   var pct = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var NOMI_ZONA = { AZZURRA: 'Azzurra', GIALLA: 'Gialla', ARANCIONE: 'Arancione', VERDE: 'Verde', BIANCA: 'Bianca' };
@@ -132,7 +133,7 @@
     // 2. netti annui
     var rend = function (x) { return val > 0 ? pct(x / val * 100) : '—'; };
     var riga = function (lbl, a, b, c, d, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lbl + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + d + '</td></tr>'; };
-    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + ' mesi di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
+    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
     h.push('<div class="tbl-wrap"><table><thead><tr><th></th><th>Libero · cedolare</th><th>Libero · IRPEF</th><th>Concordato · cedolare</th><th>Concordato · IRPEF</th></tr></thead><tbody>');
     h.push(riga('Canone incassato', eur(aL.incassato), eur(aL.incassato), eur(aC.incassato), eur(aC.incassato)));
     h.push(riga('Imposte sul canone', eur(aL.cedolare.imposta) + '<small>' + pct(aL.cedolare.aliquota * 100) + '</small>', eur(aL.irpef.imposta) + '<small>su ' + eur(aL.irpef.reddito) + '</small>', eur(aC.cedolare.imposta) + '<small>' + pct(aC.cedolare.aliquota * 100) + '</small>', eur(aC.irpef.imposta) + '<small>su ' + eur(aC.irpef.reddito) + (st.ata ? ', reddito −30%' : '') + '</small>'));
