@@ -103,6 +103,10 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 :root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); }
 .actions{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;margin-top:var(--space-4)}
 .btn-secondary{background:transparent;color:var(--teal);border-color:var(--teal)}.btn-secondary:hover{background:var(--sheet-soft)}
+.subhead{margin:0 0 var(--space-2);padding-bottom:var(--space-1);border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:15px;font-weight:700;line-height:1.3;color:var(--white)}
+.results h3.res-sub{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--sheet-text);margin:var(--space-4) 0 var(--space-1)}
+.results h2+h3.res-sub{margin-top:0}
+.bar .na{grid-column:2/-1;font-size:12.5px}
 .choice{transition:all .35s var(--ease-premium)}
 </style>
 </head>
@@ -177,11 +181,11 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     <legend>Superficie secondo l’Accordo</legend>
     <div class="grid2">
       <div class="field"><label for="s-calp">Calpestabile (mq)</label><input type="number" id="s-calp" min="0" step="0.01" inputmode="decimal" placeholder="Es. 60"></div>
-      <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="al 50%"></div>
-      <div class="field"><label for="s-pa">Posto auto in autorimessa comune (mq)</label><input type="number" id="s-pa" min="0" step="0.01" inputmode="decimal" placeholder="al 20%"></div>
-      <div class="field"><label for="s-bal">Balconi, terrazze, cantine (mq)</label><input type="number" id="s-bal" min="0" step="0.01" inputmode="decimal" placeholder="al 25%"></div>
-      <div class="field"><label for="s-sco">Scoperto esclusivo (mq)</label><input type="number" id="s-sco" min="0" step="0.01" inputmode="decimal" placeholder="al 15%"></div>
-      <div class="field"><label for="s-ver">Verde condominiale, quota (mq)</label><input type="number" id="s-ver" min="0" step="0.01" inputmode="decimal" placeholder="al 10%"></div>
+      <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-pa">Posto auto in autorimessa comune (mq)</label><input type="number" id="s-pa" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-bal">Balconi, terrazze, cantine (mq)</label><input type="number" id="s-bal" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-sco">Scoperto esclusivo (mq)</label><input type="number" id="s-sco" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-ver">Verde condominiale, quota (mq)</label><input type="number" id="s-ver" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
     </div>
     <span class="hint">Coefficiente sulla sola calpestabile: 1,20 fino a 45,99 mq; 1,10 da 46 a 69,99 mq; 1,00 da 70 mq (Titolo A, punto 7).</span>
   </fieldset>
@@ -205,41 +209,6 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <label for="subm">Subfascia</label>
       <select id="subm"><option value="">Calcolata dal punteggio</option><option value="inferiore">Inferiore (correzione manuale)</option><option value="medio">Medio (correzione manuale)</option><option value="superiore">Superiore (correzione manuale)</option></select>
       <span class="hint" id="h-punti"></span>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Affitto a canone concordato (3+2)</legend>
-    <div class="field">
-      <label for="dur">Durata del contratto</label>
-      <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
-    </div>
-    <div class="field">
-      <label for="arr">Arredo</label>
-      <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
-    </div>
-    <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
-    <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
-    <div class="field">
-      <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
-      <input type="number" id="cc" min="0" step="1" inputmode="decimal" placeholder="Dentro la fascia">
-      <span class="hint" id="h-fascia"></span>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Affitto a canone libero (4+4)</legend>
-    <div class="field">
-      <label for="cl">Canone libero ipotizzato (euro/mese)</label>
-      <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
-    </div>
-    <div class="field">
-      <label for="tax-l">Tassazione usata nel confronto</label>
-      <select id="tax-l"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
-    </div>
-    <div class="field">
-      <label for="tax-c">Tassazione usata nel confronto (concordato)</label>
-      <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
     </div>
   </fieldset>
 
@@ -282,7 +251,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <div class="field"><label for="altri">Altri costi di vendita (euro)</label><input type="number" id="altri" min="0" step="10" inputmode="decimal" placeholder="APE, conformità, ipoteca"></div>
     </div>
     <div class="box">
-      <span class="choices-label">Plusvalenza</span>
+      <h3 class="subhead">Plusvalenza</h3>
       <div class="field">
         <label for="pro">Come hai ottenuto l’immobile</label>
         <select id="pro"><option value="acquisto">Acquisto o costruzione</option><option value="donazione">Donazione</option><option value="successione">Successione (esente)</option></select>
@@ -292,8 +261,43 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
         <div class="field"><label for="costo">Costo fiscale (euro)</label><input type="number" id="costo" min="0" step="100" inputmode="decimal"><span class="hint">Prezzo d’acquisto più costi inerenti documentati.</span></div>
       </div>
       <label class="choice" id="w-ap"><input type="checkbox" id="ap"> Abitazione principale tua o dei familiari per la maggior parte del periodo (esente)</label>
-      <div class="field"><label for="tax-v">Tassazione usata nel confronto</label><select id="tax-v"><option value="sost">Imposta sostitutiva 26% dal notaio</option><option value="irpef">IRPEF ordinaria</option></select></div>
+      <div class="field"><label for="tax-v">Tassazione della plusvalenza</label><select id="tax-v"><option value="sost">Imposta sostitutiva 26% dal notaio</option><option value="irpef">IRPEF ordinaria</option></select></div>
       <span class="hint">Escluso dal modulo: immobili con interventi Superbonus (regime proprio, art. 76 c. 1 lett. c TUIR).</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone libero (4+4)</legend>
+    <div class="field">
+      <label for="cl">Canone libero ipotizzato (euro/mese)</label>
+      <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
+    </div>
+    <div class="field">
+      <label for="tax-l">Tassazione dell’affitto libero</label>
+      <select id="tax-l"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone concordato (3+2)</legend>
+    <div class="field">
+      <label for="dur">Durata del contratto</label>
+      <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
+    </div>
+    <div class="field">
+      <label for="arr">Arredo</label>
+      <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
+    </div>
+    <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
+    <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
+    <div class="field">
+      <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
+      <input type="number" id="cc" min="0" step="1" inputmode="decimal" placeholder="Dentro la fascia">
+      <span class="hint" id="h-fascia"></span>
+    </div>
+    <div class="field">
+      <label for="tax-c">Tassazione dell’affitto concordato</label>
+      <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
     </div>
   </fieldset>
 

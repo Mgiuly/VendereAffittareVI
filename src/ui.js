@@ -75,7 +75,7 @@
     if (citta) { setDef('imu-l', D.fisco.imuVicenza.libero); setDef('imu-c', D.fisco.imuVicenza.concordato); $('h-imu').textContent = 'Valori 2026 del Comune di Vicenza, modificabili. Il concordato è poi ridotto al 75% per legge.'; }
     else { clearDef('imu-l'); clearDef('imu-c'); $('h-imu').textContent = 'Inserisci le aliquote del tuo Comune. Il concordato è poi ridotto al 75% per legge.'; }
   }
-  function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = v; }
+  function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = Number(v).toFixed(2); }
   function clearDef(id) { var e = $(id); if (!e.dataset.touched) e.value = ''; }
   ['imu-l', 'imu-c'].forEach(function (id) { $(id).addEventListener('input', function () { this.dataset.touched = '1'; }); });
   $('area').addEventListener('change', syncArea); $('comune').addEventListener('change', syncArea); $('thiene').addEventListener('change', syncArea);
@@ -156,9 +156,21 @@
     var cf = M.confronto({ anni: Number(document.querySelector('input[name=oriz]:checked').value), nettoVendita: nettoV, libero: pl, concordato: fuori ? null : pc });
     var val = n('val'), h = [];
 
+    // 1. confronto
+    var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, fuori ? 0 : cf.totali.concordato, 1);
+    var bar = function (cls, lbl, x, id, escl) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + (escl ? 0 : Math.max(0, x / max * 100)).toFixed(1) + '%"></span></span><span' + (id && !escl ? ' id="' + id + '"' : '') + '>' + (escl ? '—' : eur(x)) + '</span>' + (escl ? '<span class="na">' + escl + '</span>' : '') + '</div>'; };
+    h.push('<h2>Risultati</h2><h3 class="res-sub">Confronto su ' + N + ' anni</h3><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
+    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV, 'tot-vendita') + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato', fuori ? 'Esclusa dal confronto: il canone concordato è fuori dalla fascia dell’Accordo.' : null) + '</div>');
+    var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
+    h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
+    h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
+    h.push('<tr><td>Concordato</td>' + (fuori ? Array.from({ length: N }, function () { return '—'; }) : cf.serie.concordato).map(function (x) { return '<td>' + (x === '—' ? x : eur(x)) + '</td>'; }).join('') + '</tr>');
+    h.push('</tbody></table></div>');
+    h.push('<p class="sheet-note">Pareggio indicativo con il netto della vendita: libero ' + pg(cf.pareggio.libero) + '; concordato ' + (fuori ? '— (esclusa, canone fuori fascia)' : pg(cf.pareggio.concordato)) + '. Il pareggio confronta solo i flussi: con l’affitto l’immobile resta di tua proprietà, e il suo valore futuro, i costi straordinari e il rendimento della somma incassata vendendo non sono stimati.</p>');
+
     // 1. fascia
     var badge = { dentro: '<span class="pill ok">dentro la fascia ' + esc(fx.baseDichiarata) + '</span>', 'solo-osservato': '<span class="pill mid">fuori dalla base 2019, dentro il valore osservato sul calcolatore del Comune</span>', fuori: '<span class="pill ko">fuori fascia</span>' }[chk.stato] || '';
-    h.push('<h2>Canone concordato: fascia dell’Accordo</h2><p class="kicker">' + (q.area === 'citta' ? 'Vicenza città, Zona ' + q.zona : esc(q.comune) + ', zona ' + NOMI_ZONA[fx.zona.zona]) + ' · subfascia ' + fx.subfascia + (fx.classe ? ' · classe ' + fx.classe : '') + '</p>');
+    h.push('<h3 class="res-sub">Canone concordato: fascia dell’Accordo</h3><p class="kicker">' + (q.area === 'citta' ? 'Vicenza città, Zona ' + q.zona : esc(q.comune) + ', zona ' + NOMI_ZONA[fx.zona.zona]) + ' · subfascia ' + fx.subfascia + (fx.classe ? ' · classe ' + fx.classe : '') + '</p>');
     h.push('<span class="big">' + eur2(fx.base.min) + ' – ' + eur2(fx.base.max) + ' <small style="font-size:16px">al mese</small></span>');
     h.push('<p class="sheet-note">Valori ' + esc(fx.baseDichiarata) + ', ' + esc(fx.unita) + ', superficie convenzionale ' + fx.superficie.totale.toLocaleString('it-IT') + ' mq (coefficiente ' + fx.superficie.coeff.toLocaleString('it-IT', { minimumFractionDigits: 2 }) + '), maggiorazioni +' + fx.maggiorazione.totale + '% sommate.');
     if (fx.osservato) h.push(' Con il coefficiente 1,14256 osservato sul calcolatore del Comune di Vicenza (origine non documentata): ' + eur2(fx.osservato.min) + ' – ' + eur2(fx.osservato.max) + '.');
@@ -168,7 +180,7 @@
     // 2. netti annui
     var rend = function (x) { return val > 0 ? pct(x / val * 100) : '—'; };
     var riga = function (lbl, a, b, c, d, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lbl + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + d + '</td></tr>'; };
-    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
+    h.push('<h3 class="res-sub">Affitto: netto di un anno a regime</h3><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
     h.push('<div class="tbl-wrap"><table><thead><tr><th></th><th>Libero · cedolare</th><th>Libero · IRPEF</th><th>Concordato · cedolare</th><th>Concordato · IRPEF</th></tr></thead><tbody>');
     h.push(riga('Canone incassato', eur(aL.incassato), eur(aL.incassato), eur(aC.incassato), eur(aC.incassato)));
     h.push(riga('Imposte sul canone', eur(aL.cedolare.imposta) + '<small>' + pct(aL.cedolare.aliquota * 100) + '</small>', eur(aL.irpef.imposta) + '<small>su ' + eur(aL.irpef.reddito) + '</small>', eur(aC.cedolare.imposta) + '<small>' + pct(aC.cedolare.aliquota * 100) + '</small>', eur(aC.irpef.imposta) + '<small>su ' + eur(aC.irpef.reddito) + (st.ata ? ', reddito −30%' : '') + '</small>'));
@@ -180,24 +192,12 @@
     h.push('</tbody></table></div><p class="sheet-note">Cedolare concordato: ' + esc(st.motivo) + '. Con la cedolare il canone non si aggiorna all’ISTAT per la durata dell’opzione.</p>');
 
     // 3. vendita
-    h.push('<h2>Vendita: netto una tantum</h2><div class="tbl-wrap"><table><tbody>');
+    h.push('<h3 class="res-sub">Vendita: netto una tantum</h3><div class="tbl-wrap"><table><tbody>');
     h.push('<tr><td>Valore di vendita stimato (tua ipotesi)</td><td>' + eur(v.valore) + '</td></tr>');
     h.push('<tr><td>Provvigione agenzia</td><td>− ' + eur(v.provvigione) + '</td></tr><tr><td>Altri costi di vendita</td><td>− ' + eur(v.costiTransazione - v.provvigione) + '</td></tr>');
     if (v.esenzione) h.push('<tr><td>Plusvalenza</td><td>non tassata<small>' + esc(v.esenzione) + '</small></td></tr>');
     else h.push('<tr><td>Plusvalenza tassabile</td><td>' + eur(v.plusvalenza) + '</td></tr><tr><td>Imposta sostitutiva 26% / IRPEF ordinaria</td><td>− ' + eur(v.sostitutiva) + ' / − ' + eur(v.irpef) + '</td></tr>');
     h.push('<tr class="strong"><td>Netto (sostitutiva / IRPEF)</td><td>' + eur(v.nettoSostitutiva) + (v.esenzione ? '' : ' / ' + eur(v.nettoIrpef)) + '</td></tr></tbody></table></div>');
-
-    // 4. confronto
-    var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, cf.totali.concordato, 1);
-    var bar = function (cls, lbl, x, id) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + Math.max(0, x / max * 100).toFixed(1) + '%"></span></span><span' + (id ? ' id="' + id + '"' : '') + '>' + eur(x) + '</span></div>'; };
-    h.push('<h2>Confronto su ' + N + ' anni</h2><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
-    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV) + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + (fuori ? '' : bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato')) + '</div>');
-    var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
-    h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
-    h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
-    if (!fuori) h.push('<tr><td>Concordato</td>' + cf.serie.concordato.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
-    h.push('</tbody></table></div>');
-    h.push('<p class="sheet-note">Pareggio indicativo con il netto della vendita: libero ' + pg(cf.pareggio.libero) + (fuori ? '' : '; concordato ' + pg(cf.pareggio.concordato)) + '. Il pareggio confronta solo i flussi: con l’affitto l’immobile resta di tua proprietà, e il suo valore futuro, i costi straordinari e il rendimento della somma incassata vendendo non sono stimati.</p>');
 
     // 5. ipotesi e fonti
     h.push('<h2>Ipotesi e fonti</h2><ul class="list">');
@@ -216,10 +216,11 @@
     h.push('<div class="actions"><a class="btn btn-primary" id="btn-contatto" href="https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata" target="_top" rel="noopener">Chiedi una valutazione riservata</a><a class="btn btn-secondary" id="btn-whatsapp" href="https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABVendere%20o%20affittare%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne." target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
 
     var r = $('res'); r.innerHTML = h.join(''); r.hidden = false;
-    // Totali dei due scenari d'affitto: la cifra scorre dal valore precedente al nuovo (motion kit)
-    [['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
+    // Totali delle tre vie: la cifra scorre dal valore precedente al nuovo (motion kit)
+    var totali = { vendita: nettoV, libero: cf.totali.libero, concordato: cf.totali.concordato };
+    [['tot-vendita', 'vendita'], ['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
       var el = $(k[0]); if (!el || !window.GBMotion) return;
-      var to = cf.totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
+      var to = totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
       GBMotion.animateNumber(el, to, { format: eur, from: from });
       ultimiTotali[k[1]] = to;
     });

@@ -103,6 +103,10 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 :root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); }
 .actions{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;margin-top:var(--space-4)}
 .btn-secondary{background:transparent;color:var(--teal);border-color:var(--teal)}.btn-secondary:hover{background:var(--sheet-soft)}
+.subhead{margin:0 0 var(--space-2);padding-bottom:var(--space-1);border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:15px;font-weight:700;line-height:1.3;color:var(--white)}
+.results h3.res-sub{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--sheet-text);margin:var(--space-4) 0 var(--space-1)}
+.results h2+h3.res-sub{margin-top:0}
+.bar .na{grid-column:2/-1;font-size:12.5px}
 .choice{transition:all .35s var(--ease-premium)}
 </style>
 </head>
@@ -177,11 +181,11 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     <legend>Superficie secondo l’Accordo</legend>
     <div class="grid2">
       <div class="field"><label for="s-calp">Calpestabile (mq)</label><input type="number" id="s-calp" min="0" step="0.01" inputmode="decimal" placeholder="Es. 60"></div>
-      <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="al 50%"></div>
-      <div class="field"><label for="s-pa">Posto auto in autorimessa comune (mq)</label><input type="number" id="s-pa" min="0" step="0.01" inputmode="decimal" placeholder="al 20%"></div>
-      <div class="field"><label for="s-bal">Balconi, terrazze, cantine (mq)</label><input type="number" id="s-bal" min="0" step="0.01" inputmode="decimal" placeholder="al 25%"></div>
-      <div class="field"><label for="s-sco">Scoperto esclusivo (mq)</label><input type="number" id="s-sco" min="0" step="0.01" inputmode="decimal" placeholder="al 15%"></div>
-      <div class="field"><label for="s-ver">Verde condominiale, quota (mq)</label><input type="number" id="s-ver" min="0" step="0.01" inputmode="decimal" placeholder="al 10%"></div>
+      <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-pa">Posto auto in autorimessa comune (mq)</label><input type="number" id="s-pa" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-bal">Balconi, terrazze, cantine (mq)</label><input type="number" id="s-bal" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-sco">Scoperto esclusivo (mq)</label><input type="number" id="s-sco" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
+      <div class="field"><label for="s-ver">Verde condominiale, quota (mq)</label><input type="number" id="s-ver" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
     </div>
     <span class="hint">Coefficiente sulla sola calpestabile: 1,20 fino a 45,99 mq; 1,10 da 46 a 69,99 mq; 1,00 da 70 mq (Titolo A, punto 7).</span>
   </fieldset>
@@ -205,41 +209,6 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <label for="subm">Subfascia</label>
       <select id="subm"><option value="">Calcolata dal punteggio</option><option value="inferiore">Inferiore (correzione manuale)</option><option value="medio">Medio (correzione manuale)</option><option value="superiore">Superiore (correzione manuale)</option></select>
       <span class="hint" id="h-punti"></span>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Affitto a canone concordato (3+2)</legend>
-    <div class="field">
-      <label for="dur">Durata del contratto</label>
-      <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
-    </div>
-    <div class="field">
-      <label for="arr">Arredo</label>
-      <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
-    </div>
-    <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
-    <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
-    <div class="field">
-      <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
-      <input type="number" id="cc" min="0" step="1" inputmode="decimal" placeholder="Dentro la fascia">
-      <span class="hint" id="h-fascia"></span>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Affitto a canone libero (4+4)</legend>
-    <div class="field">
-      <label for="cl">Canone libero ipotizzato (euro/mese)</label>
-      <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
-    </div>
-    <div class="field">
-      <label for="tax-l">Tassazione usata nel confronto</label>
-      <select id="tax-l"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
-    </div>
-    <div class="field">
-      <label for="tax-c">Tassazione usata nel confronto (concordato)</label>
-      <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
     </div>
   </fieldset>
 
@@ -282,7 +251,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <div class="field"><label for="altri">Altri costi di vendita (euro)</label><input type="number" id="altri" min="0" step="10" inputmode="decimal" placeholder="APE, conformità, ipoteca"></div>
     </div>
     <div class="box">
-      <span class="choices-label">Plusvalenza</span>
+      <h3 class="subhead">Plusvalenza</h3>
       <div class="field">
         <label for="pro">Come hai ottenuto l’immobile</label>
         <select id="pro"><option value="acquisto">Acquisto o costruzione</option><option value="donazione">Donazione</option><option value="successione">Successione (esente)</option></select>
@@ -292,8 +261,43 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
         <div class="field"><label for="costo">Costo fiscale (euro)</label><input type="number" id="costo" min="0" step="100" inputmode="decimal"><span class="hint">Prezzo d’acquisto più costi inerenti documentati.</span></div>
       </div>
       <label class="choice" id="w-ap"><input type="checkbox" id="ap"> Abitazione principale tua o dei familiari per la maggior parte del periodo (esente)</label>
-      <div class="field"><label for="tax-v">Tassazione usata nel confronto</label><select id="tax-v"><option value="sost">Imposta sostitutiva 26% dal notaio</option><option value="irpef">IRPEF ordinaria</option></select></div>
+      <div class="field"><label for="tax-v">Tassazione della plusvalenza</label><select id="tax-v"><option value="sost">Imposta sostitutiva 26% dal notaio</option><option value="irpef">IRPEF ordinaria</option></select></div>
       <span class="hint">Escluso dal modulo: immobili con interventi Superbonus (regime proprio, art. 76 c. 1 lett. c TUIR).</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone libero (4+4)</legend>
+    <div class="field">
+      <label for="cl">Canone libero ipotizzato (euro/mese)</label>
+      <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
+    </div>
+    <div class="field">
+      <label for="tax-l">Tassazione dell’affitto libero</label>
+      <select id="tax-l"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affitto a canone concordato (3+2)</legend>
+    <div class="field">
+      <label for="dur">Durata del contratto</label>
+      <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
+    </div>
+    <div class="field">
+      <label for="arr">Arredo</label>
+      <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
+    </div>
+    <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
+    <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
+    <div class="field">
+      <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
+      <input type="number" id="cc" min="0" step="1" inputmode="decimal" placeholder="Dentro la fascia">
+      <span class="hint" id="h-fascia"></span>
+    </div>
+    <div class="field">
+      <label for="tax-c">Tassazione dell’affitto concordato</label>
+      <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
     </div>
   </fieldset>
 
@@ -701,7 +705,7 @@ var Motore = (function () {
     if (citta) { setDef('imu-l', D.fisco.imuVicenza.libero); setDef('imu-c', D.fisco.imuVicenza.concordato); $('h-imu').textContent = 'Valori 2026 del Comune di Vicenza, modificabili. Il concordato è poi ridotto al 75% per legge.'; }
     else { clearDef('imu-l'); clearDef('imu-c'); $('h-imu').textContent = 'Inserisci le aliquote del tuo Comune. Il concordato è poi ridotto al 75% per legge.'; }
   }
-  function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = v; }
+  function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = Number(v).toFixed(2); }
   function clearDef(id) { var e = $(id); if (!e.dataset.touched) e.value = ''; }
   ['imu-l', 'imu-c'].forEach(function (id) { $(id).addEventListener('input', function () { this.dataset.touched = '1'; }); });
   $('area').addEventListener('change', syncArea); $('comune').addEventListener('change', syncArea); $('thiene').addEventListener('change', syncArea);
@@ -782,9 +786,21 @@ var Motore = (function () {
     var cf = M.confronto({ anni: Number(document.querySelector('input[name=oriz]:checked').value), nettoVendita: nettoV, libero: pl, concordato: fuori ? null : pc });
     var val = n('val'), h = [];
 
+    // 1. confronto
+    var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, fuori ? 0 : cf.totali.concordato, 1);
+    var bar = function (cls, lbl, x, id, escl) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + (escl ? 0 : Math.max(0, x / max * 100)).toFixed(1) + '%"></span></span><span' + (id && !escl ? ' id="' + id + '"' : '') + '>' + (escl ? '—' : eur(x)) + '</span>' + (escl ? '<span class="na">' + escl + '</span>' : '') + '</div>'; };
+    h.push('<h2>Risultati</h2><h3 class="res-sub">Confronto su ' + N + ' anni</h3><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
+    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV, 'tot-vendita') + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato', fuori ? 'Esclusa dal confronto: il canone concordato è fuori dalla fascia dell’Accordo.' : null) + '</div>');
+    var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
+    h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
+    h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
+    h.push('<tr><td>Concordato</td>' + (fuori ? Array.from({ length: N }, function () { return '—'; }) : cf.serie.concordato).map(function (x) { return '<td>' + (x === '—' ? x : eur(x)) + '</td>'; }).join('') + '</tr>');
+    h.push('</tbody></table></div>');
+    h.push('<p class="sheet-note">Pareggio indicativo con il netto della vendita: libero ' + pg(cf.pareggio.libero) + '; concordato ' + (fuori ? '— (esclusa, canone fuori fascia)' : pg(cf.pareggio.concordato)) + '. Il pareggio confronta solo i flussi: con l’affitto l’immobile resta di tua proprietà, e il suo valore futuro, i costi straordinari e il rendimento della somma incassata vendendo non sono stimati.</p>');
+
     // 1. fascia
     var badge = { dentro: '<span class="pill ok">dentro la fascia ' + esc(fx.baseDichiarata) + '</span>', 'solo-osservato': '<span class="pill mid">fuori dalla base 2019, dentro il valore osservato sul calcolatore del Comune</span>', fuori: '<span class="pill ko">fuori fascia</span>' }[chk.stato] || '';
-    h.push('<h2>Canone concordato: fascia dell’Accordo</h2><p class="kicker">' + (q.area === 'citta' ? 'Vicenza città, Zona ' + q.zona : esc(q.comune) + ', zona ' + NOMI_ZONA[fx.zona.zona]) + ' · subfascia ' + fx.subfascia + (fx.classe ? ' · classe ' + fx.classe : '') + '</p>');
+    h.push('<h3 class="res-sub">Canone concordato: fascia dell’Accordo</h3><p class="kicker">' + (q.area === 'citta' ? 'Vicenza città, Zona ' + q.zona : esc(q.comune) + ', zona ' + NOMI_ZONA[fx.zona.zona]) + ' · subfascia ' + fx.subfascia + (fx.classe ? ' · classe ' + fx.classe : '') + '</p>');
     h.push('<span class="big">' + eur2(fx.base.min) + ' – ' + eur2(fx.base.max) + ' <small style="font-size:16px">al mese</small></span>');
     h.push('<p class="sheet-note">Valori ' + esc(fx.baseDichiarata) + ', ' + esc(fx.unita) + ', superficie convenzionale ' + fx.superficie.totale.toLocaleString('it-IT') + ' mq (coefficiente ' + fx.superficie.coeff.toLocaleString('it-IT', { minimumFractionDigits: 2 }) + '), maggiorazioni +' + fx.maggiorazione.totale + '% sommate.');
     if (fx.osservato) h.push(' Con il coefficiente 1,14256 osservato sul calcolatore del Comune di Vicenza (origine non documentata): ' + eur2(fx.osservato.min) + ' – ' + eur2(fx.osservato.max) + '.');
@@ -794,7 +810,7 @@ var Motore = (function () {
     // 2. netti annui
     var rend = function (x) { return val > 0 ? pct(x / val * 100) : '—'; };
     var riga = function (lbl, a, b, c, d, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lbl + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + d + '</td></tr>'; };
-    h.push('<h2>Affitto: netto di un anno a regime</h2><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
+    h.push('<h3 class="res-sub">Affitto: netto di un anno a regime</h3><p class="sheet-note">Anno tipo, dopo il primo (il primo anno con regime IRPEF può avere il registro minimo di 67 €). Canone costante, ' + n('sfitto').toLocaleString('it-IT') + (n('sfitto') === 1 ? ' mese' : ' mesi') + ' di sfitto, imposte sui soli mesi locati, IMU sull’intero anno.</p>');
     h.push('<div class="tbl-wrap"><table><thead><tr><th></th><th>Libero · cedolare</th><th>Libero · IRPEF</th><th>Concordato · cedolare</th><th>Concordato · IRPEF</th></tr></thead><tbody>');
     h.push(riga('Canone incassato', eur(aL.incassato), eur(aL.incassato), eur(aC.incassato), eur(aC.incassato)));
     h.push(riga('Imposte sul canone', eur(aL.cedolare.imposta) + '<small>' + pct(aL.cedolare.aliquota * 100) + '</small>', eur(aL.irpef.imposta) + '<small>su ' + eur(aL.irpef.reddito) + '</small>', eur(aC.cedolare.imposta) + '<small>' + pct(aC.cedolare.aliquota * 100) + '</small>', eur(aC.irpef.imposta) + '<small>su ' + eur(aC.irpef.reddito) + (st.ata ? ', reddito −30%' : '') + '</small>'));
@@ -806,24 +822,12 @@ var Motore = (function () {
     h.push('</tbody></table></div><p class="sheet-note">Cedolare concordato: ' + esc(st.motivo) + '. Con la cedolare il canone non si aggiorna all’ISTAT per la durata dell’opzione.</p>');
 
     // 3. vendita
-    h.push('<h2>Vendita: netto una tantum</h2><div class="tbl-wrap"><table><tbody>');
+    h.push('<h3 class="res-sub">Vendita: netto una tantum</h3><div class="tbl-wrap"><table><tbody>');
     h.push('<tr><td>Valore di vendita stimato (tua ipotesi)</td><td>' + eur(v.valore) + '</td></tr>');
     h.push('<tr><td>Provvigione agenzia</td><td>− ' + eur(v.provvigione) + '</td></tr><tr><td>Altri costi di vendita</td><td>− ' + eur(v.costiTransazione - v.provvigione) + '</td></tr>');
     if (v.esenzione) h.push('<tr><td>Plusvalenza</td><td>non tassata<small>' + esc(v.esenzione) + '</small></td></tr>');
     else h.push('<tr><td>Plusvalenza tassabile</td><td>' + eur(v.plusvalenza) + '</td></tr><tr><td>Imposta sostitutiva 26% / IRPEF ordinaria</td><td>− ' + eur(v.sostitutiva) + ' / − ' + eur(v.irpef) + '</td></tr>');
     h.push('<tr class="strong"><td>Netto (sostitutiva / IRPEF)</td><td>' + eur(v.nettoSostitutiva) + (v.esenzione ? '' : ' / ' + eur(v.nettoIrpef)) + '</td></tr></tbody></table></div>');
-
-    // 4. confronto
-    var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, cf.totali.concordato, 1);
-    var bar = function (cls, lbl, x, id) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + Math.max(0, x / max * 100).toFixed(1) + '%"></span></span><span' + (id ? ' id="' + id + '"' : '') + '>' + eur(x) + '</span></div>'; };
-    h.push('<h2>Confronto su ' + N + ' anni</h2><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
-    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV) + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + (fuori ? '' : bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato')) + '</div>');
-    var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
-    h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
-    h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
-    if (!fuori) h.push('<tr><td>Concordato</td>' + cf.serie.concordato.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
-    h.push('</tbody></table></div>');
-    h.push('<p class="sheet-note">Pareggio indicativo con il netto della vendita: libero ' + pg(cf.pareggio.libero) + (fuori ? '' : '; concordato ' + pg(cf.pareggio.concordato)) + '. Il pareggio confronta solo i flussi: con l’affitto l’immobile resta di tua proprietà, e il suo valore futuro, i costi straordinari e il rendimento della somma incassata vendendo non sono stimati.</p>');
 
     // 5. ipotesi e fonti
     h.push('<h2>Ipotesi e fonti</h2><ul class="list">');
@@ -842,10 +846,11 @@ var Motore = (function () {
     h.push('<div class="actions"><a class="btn btn-primary" id="btn-contatto" href="https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata" target="_top" rel="noopener">Chiedi una valutazione riservata</a><a class="btn btn-secondary" id="btn-whatsapp" href="https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABVendere%20o%20affittare%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne." target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
 
     var r = $('res'); r.innerHTML = h.join(''); r.hidden = false;
-    // Totali dei due scenari d'affitto: la cifra scorre dal valore precedente al nuovo (motion kit)
-    [['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
+    // Totali delle tre vie: la cifra scorre dal valore precedente al nuovo (motion kit)
+    var totali = { vendita: nettoV, libero: cf.totali.libero, concordato: cf.totali.concordato };
+    [['tot-vendita', 'vendita'], ['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
       var el = $(k[0]); if (!el || !window.GBMotion) return;
-      var to = cf.totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
+      var to = totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
       GBMotion.animateNumber(el, to, { format: eur, from: from });
       ultimiTotali[k[1]] = to;
     });
