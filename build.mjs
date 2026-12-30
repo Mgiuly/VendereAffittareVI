@@ -9,5 +9,6 @@ const html = readFileSync('src/pagina.html', 'utf8')
 writeFileSync('vendere-o-affittare.html', html);
 const ext = [...html.matchAll(/(?:src|href)=["'](https?:[^"']+)/g)].map(m => m[1]);
 console.log('scritto vendere-o-affittare.html', html.length, 'byte; riferimenti esterni:', ext.join(', '));
-if (ext.some(u => !u.startsWith('https://fonts.g'))) { console.error('Riferimento esterno non ammesso'); process.exit(1); }
+const linkAmmessi = ['https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata', 'https://wa.me/390444525447?text='];
+if (ext.some(u => !u.startsWith('https://fonts.g') && !linkAmmessi.some(l => u.startsWith(l)))) { console.error('Riferimento esterno non ammesso'); process.exit(1); }
 if (/valutazione gratuita/i.test(html)) { console.error('Occorrenza vietata: valutazione gratuita'); process.exit(1); }

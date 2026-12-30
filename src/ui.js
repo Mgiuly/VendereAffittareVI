@@ -141,6 +141,7 @@
     render(q);
   });
 
+  var ultimiTotali = {};
   function render(q) {
     var fx = M.fascia(q), cc = n('cc'), chk = M.controlloFascia(cc, fx);
     var st = M.statoComune(q.area, q.comune, $('emerg').checked);
@@ -188,9 +189,9 @@
 
     // 4. confronto
     var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, cf.totali.concordato, 1);
-    var bar = function (cls, lbl, x) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + Math.max(0, x / max * 100).toFixed(1) + '%"></span></span><span>' + eur(x) + '</span></div>'; };
+    var bar = function (cls, lbl, x, id) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + Math.max(0, x / max * 100).toFixed(1) + '%"></span></span><span' + (id ? ' id="' + id + '"' : '') + '>' + eur(x) + '</span></div>'; };
     h.push('<h2>Confronto su ' + N + ' anni</h2><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
-    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV) + bar('', 'Affitto libero', cf.totali.libero) + (fuori ? '' : bar('c', 'Affitto concordato', cf.totali.concordato)) + '</div>');
+    h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV) + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + (fuori ? '' : bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato')) + '</div>');
     var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
     h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
     h.push('<tr><td>Libero</td>' + cf.serie.libero.map(function (x) { return '<td>' + eur(x) + '</td>'; }).join('') + '</tr>');
@@ -212,8 +213,16 @@
       D.fisco.regime2027.nota + ' Le aliquote del 5% e dell’1% non sono applicate.',
       'Parametri verificati il ' + D.verificatoIl + '.' ].forEach(function (t) { h.push('<li>' + esc(t) + '</li>'); });
     h.push('</ul>');
+    h.push('<div class="actions"><a class="btn btn-primary" id="btn-contatto" href="https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata" target="_top" rel="noopener">Chiedi una valutazione riservata</a><a class="btn btn-secondary" id="btn-whatsapp" href="https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABVendere%20o%20affittare%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne." target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
 
     var r = $('res'); r.innerHTML = h.join(''); r.hidden = false;
+    // Totali dei due scenari d'affitto: la cifra scorre dal valore precedente al nuovo (motion kit)
+    [['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
+      var el = $(k[0]); if (!el || !window.GBMotion) return;
+      var to = cf.totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
+      GBMotion.animateNumber(el, to, { format: eur, from: from });
+      ultimiTotali[k[1]] = to;
+    });
     r.classList.remove('reveal'); void r.offsetWidth; r.classList.add('reveal');
     r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
