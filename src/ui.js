@@ -159,7 +159,7 @@
     // 1. confronto
     var N = cf.anni, max = Math.max(nettoV, cf.totali.libero, fuori ? 0 : cf.totali.concordato, 1);
     var bar = function (cls, lbl, x, id, escl) { return '<div class="bar ' + cls + '"><span>' + lbl + '</span><span class="track"><span class="fill" style="width:' + (escl ? 0 : Math.max(0, x / max * 100)).toFixed(1) + '%"></span></span><span' + (id && !escl ? ' id="' + id + '"' : '') + '>' + (escl ? '—' : eur(x)) + '</span>' + (escl ? '<span class="na">' + escl + '</span>' : '') + '</div>'; };
-    h.push('<h2>Risultati</h2><h3 class="res-sub">Confronto su ' + N + ' anni</h3><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
+    h.push('<h2>Risultati</h2><p class="sheet-note">Qui trovi i netti delle tre vie, calcolati con le ipotesi che hai inserito. Il confronto mostra i numeri e le ipotesi: non indica quale via convenga, perché la scelta dipende anche da cose che un calcolo non vede.</p><h3 class="res-sub">Confronto su ' + N + ' anni</h3><p class="sheet-note">Netto incassato cumulato. Affitto libero con ' + ($('tax-l').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', concordato con ' + ($('tax-c').value === 'irpef' ? 'IRPEF' : 'cedolare') + ', vendita con ' + ($('tax-v').value === 'irpef' ? 'IRPEF' : 'sostitutiva') + '.</p>');
     h.push('<div class="bars">' + bar('v', 'Vendita (oggi)', nettoV, 'tot-vendita') + bar('', 'Affitto libero', cf.totali.libero, 'tot-libero') + bar('c', 'Affitto concordato', cf.totali.concordato, 'tot-concordato', fuori ? 'Esclusa dal confronto: il canone concordato è fuori dalla fascia dell’Accordo.' : null) + '</div>');
     var pg = function (x) { if (x === null || x === undefined) return '—'; if (typeof x === 'number') return 'raggiunto al ' + x + '° anno'; if (x.mai) return 'mai, netto annuo non positivo'; return 'circa ' + x.stima + ' anni (oltre l’orizzonte)'; };
     h.push('<div class="tbl-wrap"><table><thead><tr><th>Anno</th>' + Array.from({ length: N }, function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>');
@@ -221,7 +221,7 @@
     [['tot-vendita', 'vendita'], ['tot-libero', 'libero'], ['tot-concordato', 'concordato']].forEach(function (k) {
       var el = $(k[0]); if (!el || !window.GBMotion) return;
       var to = totali[k[1]], from = typeof ultimiTotali[k[1]] === 'number' ? ultimiTotali[k[1]] : 0;
-      GBMotion.animateNumber(el, to, { format: eur, from: from });
+      GBMotion.animateNumber(el, to, { format: eur, from: from, duration: 650 });
       ultimiTotali[k[1]] = to;
     });
     r.classList.remove('reveal'); void r.offsetWidth; r.classList.add('reveal');

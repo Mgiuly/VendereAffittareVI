@@ -107,6 +107,16 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 .results h3.res-sub{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--sheet-text);margin:var(--space-4) 0 var(--space-1)}
 .results h2+h3.res-sub{margin-top:0}
 .bar .na{grid-column:2/-1;font-size:12.5px}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--space-5) + var(--space-3));background:none;border:0;box-shadow:none;padding:0}
+@media (max-width:640px){form{padding:0}}
+.macro{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);padding:var(--space-5);min-width:0}
+@media (max-width:640px){.macro{padding:var(--space-3)}}
+.macro-title{font-family:var(--font-display);font-size:clamp(20px,3.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--white);margin:0}
+.macro-intro{margin:var(--space-1) 0 var(--space-4);max-width:70ch;color:var(--text);font-size:14px}
+.macro-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:var(--space-5);row-gap:var(--space-5);align-items:start}
+.sec-intro{margin:0 0 var(--space-3);font-size:13.5px;line-height:1.55;color:var(--text)}
+.subhead+.sec-intro{margin-bottom:var(--space-2)}
+.costi{margin-top:var(--space-2)}
 .choice{transition:all .35s var(--ease-premium)}
 </style>
 </head>
@@ -121,8 +131,13 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 <p class="note"><strong>Calcoli indicativi, non consulenza fiscale.</strong> I risultati dipendono interamente dalle ipotesi inserite (valore, canoni, aliquota IRPEF, costi). Le fasce del concordato sono quelle degli Accordi territoriali 2019, prorogati dai protocolli integrativi del 10/07/2024. Per le agevolazioni del concordato serve l’attestazione di rispondenza di un’organizzazione firmataria. La pagina non indica quale via convenga: mostra i numeri e le ipotesi.</p>
 
 <form id="f" novalidate>
+  <section class="macro" aria-labelledby="m1">
+    <h2 class="macro-title" id="m1">1 · L’immobile</h2>
+    <p class="macro-intro">Prima descriviamo l’immobile: dove si trova, quanto è grande e com’è fatto. Questi dati servono a calcolare la fascia del canone concordato e fanno da base a tutto il confronto.</p>
+    <div class="macro-body">
   <fieldset>
     <legend>Immobile e territorio</legend>
+    <p class="sec-intro">Dicci dove si trova l’immobile. Per Vicenza città scegli la via dall’elenco e il numero civico: la zona dell’Accordo decide la fascia del canone concordato, quindi questa scelta comanda tutto il resto.</p>
     <div class="field">
       <label for="area">Dove si trova</label>
       <select id="area"><option value="citta">Vicenza città</option><option value="provincia">Comune della provincia</option></select>
@@ -179,6 +194,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 
   <fieldset>
     <legend>Superficie secondo l’Accordo</legend>
+    <p class="sec-intro">Inserisci le superfici in metri quadri, solo per le parti che l’immobile ha davvero; lascia a zero le altre. Servono a calcolare la superficie convenzionale da cui dipende la fascia del canone concordato.</p>
     <div class="grid2">
       <div class="field"><label for="s-calp">Calpestabile (mq)</label><input type="number" id="s-calp" min="0" step="0.01" inputmode="decimal" placeholder="Es. 60"></div>
       <div class="field"><label for="s-gar">Autorimessa esclusiva (mq)</label><input type="number" id="s-gar" min="0" step="0.01" inputmode="decimal" placeholder="mq"></div>
@@ -192,6 +208,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 
   <fieldset>
     <legend>Elementi oggettivi (subfascia)</legend>
+    <p class="sec-intro">Indica com’è fatto l’immobile e che cosa ha in dotazione. Da queste risposte la pagina ricava la subfascia, inferiore, media o superiore, che sposta verso il basso o verso l’alto la fascia del canone concordato.</p>
     <div class="field">
       <label for="tip">Tipologia edilizia</label>
       <select id="tip"><option value="casa">Casa singola, bifamiliare, a schiera (3 punti)</option><option value="fino14" selected>Stabile fino a 14 alloggi (2 punti)</option><option value="oltre14">Stabile con più di 14 alloggi (1 punto)</option></select>
@@ -208,25 +225,21 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     <div class="field">
       <label for="subm">Subfascia</label>
       <select id="subm"><option value="">Calcolata dal punteggio</option><option value="inferiore">Inferiore (correzione manuale)</option><option value="medio">Medio (correzione manuale)</option><option value="superiore">Superiore (correzione manuale)</option></select>
+      <span class="hint">Di norma lascia il calcolo automatico. Cambia la subfascia a mano solo se conosci già quella attribuita all’immobile da un’attestazione o da un calcolo precedente.</span>
       <span class="hint" id="h-punti"></span>
     </div>
   </fieldset>
 
-  <fieldset>
-    <legend>Ipotesi comuni all’affitto</legend>
-    <div class="grid2">
-      <div class="field"><label for="sfitto">Mesi di sfitto all’anno</label><input type="number" id="sfitto" min="0" max="12" step="0.5" inputmode="decimal" value="1"></div>
-      <div class="field"><label for="irpef">Aliquota IRPEF marginale (%)</label><input type="number" id="irpef" min="0" max="60" step="0.1" inputmode="decimal" placeholder="Tuo dato"><span class="hint">Comprese le addizionali: è un tuo dato, non un valore presunto.</span></div>
-      <div class="field"><label for="cond">Condominio a tuo carico (euro/anno)</label><input type="number" id="cond" min="0" step="1" inputmode="decimal" placeholder="0"></div>
-      <div class="field"><label for="man">Manutenzione (euro/anno)</label><input type="number" id="man" min="0" step="1" inputmode="decimal" placeholder="0"></div>
-      <div class="field"><label for="ass">Assicurazione (euro/anno)</label><input type="number" id="ass" min="0" step="1" inputmode="decimal" placeholder="0"></div>
-      <div class="field"><label for="imu-l">IMU canone libero (%)</label><input type="number" id="imu-l" min="0" max="1.2" step="0.01" inputmode="decimal"></div>
-      <div class="field"><label for="imu-c">IMU concordato (%)</label><input type="number" id="imu-c" min="0" max="1.2" step="0.01" inputmode="decimal"><span class="hint" id="h-imu"></span></div>
     </div>
-  </fieldset>
+  </section>
 
+  <section class="macro" aria-labelledby="m2">
+    <h2 class="macro-title" id="m2">2 · La vendita</h2>
+    <p class="macro-intro">Qui stimiamo quanto ti resta in tasca se vendi adesso: un importo una tantum, al netto dei costi di vendita e dell’eventuale imposta sulla plusvalenza.</p>
+    <div class="macro-body">
   <fieldset>
     <legend>Vendita</legend>
+    <p class="sec-intro">Scrivi quanto pensi di ricavare dalla vendita e i costi che la vendita comporta. Il risultato è il netto una tantum: quanto ti resta davvero, una volta sola.</p>
     <div class="field">
       <label for="val">Valore di vendita stimato (euro)</label>
       <input type="number" id="val" min="0" step="1000" inputmode="decimal" placeholder="Tua stima">
@@ -247,11 +260,12 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
       <span class="hint">Le tre fonti restano separate e non vengono fuse in un numero: il valore di vendita lo decidi tu.</span>
     </details>
     <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="prov">Provvigione agenzia, IVA inclusa (%)</label><input type="number" id="prov" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Tuo accordo"></div>
+      <div class="field"><label for="prov">Provvigione agenzia, IVA inclusa (%)</label><input type="number" id="prov" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Tuo accordo"><span class="hint">La percentuale che hai concordato o che prevedi di concordare con l’agenzia, IVA inclusa. Se vendi senza agenzia, scrivi zero.</span></div>
       <div class="field"><label for="altri">Altri costi di vendita (euro)</label><input type="number" id="altri" min="0" step="10" inputmode="decimal" placeholder="APE, conformità, ipoteca"></div>
     </div>
     <div class="box">
       <h3 class="subhead">Plusvalenza</h3>
+      <p class="sec-intro">Questa parte serve solo a stimare l’eventuale imposta sulla plusvalenza. Se l’immobile arriva da una successione, oppure è stato la tua abitazione principale per la maggior parte del periodo, in genere la plusvalenza non si paga: la pagina ne tiene già conto.</p>
       <div class="field">
         <label for="pro">Come hai ottenuto l’immobile</label>
         <select id="pro"><option value="acquisto">Acquisto o costruzione</option><option value="donazione">Donazione</option><option value="successione">Successione (esente)</option></select>
@@ -266,8 +280,33 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     </div>
   </fieldset>
 
+    </div>
+  </section>
+
+  <section class="macro" aria-labelledby="m3">
+    <h2 class="macro-title" id="m3">3 · L’affitto</h2>
+    <p class="macro-intro">Qui stimiamo quanto ti resta in un anno se affitti, in due modi: a canone libero oppure a canone concordato. Le ipotesi comuni ai due modi le imposti una volta sola, all’inizio di questa area.</p>
+    <div class="macro-body">
+  <fieldset>
+    <legend>Ipotesi comuni all’affitto</legend>
+    <p class="sec-intro">Queste ipotesi valgono per entrambe le vie di affitto: i mesi in cui l’immobile resta vuoto, i costi che restano a carico tuo e le aliquote IMU. Le imposti una volta sola e valgono per libero e concordato.</p>
+    <div class="grid2">
+      <div class="field"><label for="sfitto">Mesi di sfitto all’anno</label><input type="number" id="sfitto" min="0" max="12" step="0.5" inputmode="decimal" value="1"><span class="hint">Quanti mesi all’anno pensi che l’immobile resti vuoto, per esempio tra un inquilino e l’altro? Se non lo sai, un mese è un’ipotesi prudente.</span></div>
+      <div class="field"><label for="irpef">Aliquota IRPEF marginale (%)</label><input type="number" id="irpef" min="0" max="60" step="0.1" inputmode="decimal" placeholder="Tuo dato"><span class="hint">Comprese le addizionali: è un tuo dato, non un valore presunto. È l’aliquota dello scaglione più alto che raggiungi con il tuo reddito.</span></div>
+      <div class="field"><label for="imu-l">IMU canone libero (%)</label><input type="number" id="imu-l" min="0" max="1.2" step="0.01" inputmode="decimal"></div>
+      <div class="field"><label for="imu-c">IMU concordato (%)</label><input type="number" id="imu-c" min="0" max="1.2" step="0.01" inputmode="decimal"><span class="hint" id="h-imu"></span></div>
+    </div>
+    <div class="grid2 costi">
+      <div class="field"><label for="cond">Condominio a tuo carico (euro/anno)</label><input type="number" id="cond" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="man">Manutenzione (euro/anno)</label><input type="number" id="man" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="ass">Assicurazione (euro/anno)</label><input type="number" id="ass" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <span class="hint">Solo le spese che restano a carico tuo come proprietario, in euro all’anno. Le spese che paga l’inquilino non vanno scritte qui.</span>
+  </fieldset>
+
   <fieldset>
     <legend>Affitto a canone libero (4+4)</legend>
+    <p class="sec-intro">Scrivi il canone mensile che pensi di chiedere sul mercato libero e scegli come tassarlo. La pagina calcola quanto ti resta in un anno, al netto di imposte, IMU, mesi di sfitto e costi.</p>
     <div class="field">
       <label for="cl">Canone libero ipotizzato (euro/mese)</label>
       <input type="number" id="cl" min="0" step="1" inputmode="decimal" placeholder="Tua ipotesi">
@@ -280,15 +319,19 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 
   <fieldset>
     <legend>Affitto a canone concordato (3+2)</legend>
+    <p class="sec-intro">Scrivi il canone concordato che vorresti chiedere e le caratteristiche del contratto. La pagina verifica che il canone stia dentro la fascia dell’Accordo territoriale: fuori fascia non è un contratto concordato e non ha le sue agevolazioni.</p>
     <div class="field">
       <label for="dur">Durata del contratto</label>
       <select id="dur"><option value="3">3 anni (+0%)</option><option value="4">4 anni (+2%)</option><option value="5">5 anni (+3%)</option><option value="6">6 anni o più (+4%)</option></select>
+      <span class="hint">La durata minima del concordato è di 3 anni, con rinnovo di 2. Durate più lunghe alzano leggermente la fascia del canone.</span>
     </div>
     <div class="field">
       <label for="arr">Arredo</label>
       <select id="arr"><option value="nessuno">Non arredato</option><option value="semi">Semi-arredato (+5%)</option><option value="completoRecente">Arredo completo 0–5 anni (+15%)</option><option value="completoMedio">Arredo completo 6–10 anni (+10%)</option><option value="completoVecchio">Arredo completo oltre 11 anni (+5%)</option></select>
+      <span class="hint">Indica se l’immobile viene affittato arredato: l’arredo completo e recente alza la fascia del canone.</span>
     </div>
     <label class="choice"><input type="checkbox" id="art2"> Immobile ex art. 1 c. 2 lett. a) L. 431/98 (+2%)</label>
+    <span class="hint">Spunta solo se l’immobile rientra in questa categoria prevista dalla legge 431/1998: la fascia del canone sale del 2%. Se hai dubbi, lasciala spenta e chiedici conferma.</span>
     <span class="hint">Maggiorazioni sommate tra loro sul valore base (interpretazione dichiarata: l’Accordo dice solo «tra essi cumulabili»).</span>
     <div class="field">
       <label for="cc">Canone concordato ipotizzato (euro/mese)</label>
@@ -301,8 +344,16 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
     </div>
   </fieldset>
 
-  <fieldset class="wide">
+    </div>
+  </section>
+
+  <section class="macro" aria-labelledby="m4">
+    <h2 class="macro-title" id="m4">4 · Il confronto</h2>
+    <p class="macro-intro">Infine scegli su quanti anni confrontare le tre vie e premi il bottone: i risultati compaiono qui sotto, tutti insieme.</p>
+    <div class="macro-body">
+  <fieldset>
     <legend>Orizzonte del confronto</legend>
+    <p class="sec-intro">Scegli su quanti anni sommare i netti dell’affitto per confrontarli con il netto della vendita, che arriva subito e una volta sola: 5 anni per un confronto breve, 10 anni per uno lungo.</p>
     <div class="choices two" role="radiogroup" aria-label="Orizzonte">
       <label class="choice"><input type="radio" name="oriz" value="5" checked> 5 anni</label>
       <label class="choice"><input type="radio" name="oriz" value="10"> 10 anni</label>
@@ -311,6 +362,8 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 
   <p class="form-error" id="err" role="alert" hidden></p>
   <button type="submit" class="btn btn-primary" id="btn-calc">Calcola il confronto</button>
+    </div>
+  </section>
 </form>
 
 <section class="results" id="res" tabindex="-1" hidden aria-live="polite"></section>
