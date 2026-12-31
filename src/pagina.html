@@ -342,6 +342,21 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--space-5) + 
       <label for="tax-c">Tassazione dell’affitto concordato</label>
       <select id="tax-c"><option value="cedolare">Cedolare secca</option><option value="irpef">IRPEF ordinaria</option></select>
     </div>
+    <div class="field">
+      <span class="choices-label" id="l-2027">Contratto stipulato nel 2027?</span>
+      <div class="choices" role="radiogroup" aria-labelledby="l-2027" aria-describedby="h-2027">
+        <label class="choice"><input type="radio" name="stipula2027" value="si"> Sì</label>
+        <label class="choice"><input type="radio" name="stipula2027" value="no" checked> No</label>
+      </div>
+      <span class="hint" id="h-2027"></span>
+    </div>
+    <div class="field" id="w-under36" hidden>
+      <span class="choices-label" id="l-under36">Inquilino sotto i 36 anni alla firma?</span>
+      <div class="choices" role="radiogroup" aria-labelledby="l-under36">
+        <label class="choice"><input type="radio" name="under36" value="si"> Sì</label>
+        <label class="choice"><input type="radio" name="under36" value="no" checked> No</label>
+      </div>
+    </div>
   </fieldset>
 
     </div>

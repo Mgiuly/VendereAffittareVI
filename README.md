@@ -64,9 +64,13 @@ L'intestazione del protocollo della provincia diverge dall'Accordo su Cartiglian
 
 **Cautele dichiarate in pagina:**
 - La lettura letterale del DL 162/2019 potrebbe escludere l'emergenza del 2010.
-- Legge di bilancio 2027: approvata alla Camera il 22/12/2026, voto finale del Senato atteso entro il 30/12/2026. Le aliquote del 5% e dell'1% (art. 360-quinquies TUIR) sono nei parametri (`DATI.fisco.regime2027`, `attivo: false`) ma non sono applicate.
+- Contratti stipulati nel 2027: 5%, o 1% con conduttore sotto i 36 anni alla stipula, sui canoni dal 2027 al 2031; dal 2032 torna il 10%. Fonte: L. 30/12/2026 n. 242 (G.U. n. 302 del 30/12/2026, S.O. n. 48/L), art. 1 c. 23, art. 360-quinquies TUIR.
+  - Si applica solo con la scelta «Contratto stipulato nel 2027?» (`DATI.fisco.regime2027`, `attivo: true`). Senza la scelta il calcolo resta al 10%.
+  - Vale solo nei comuni ad alta tensione abitativa (Vicenza città e Arzignano): il comma 2 rinvia all'art. 203 c. 2, quarto periodo, TUIR. L'interruttore dell'emergenza 2010 continua a dare solo il 10%.
+  - Proroghe, rinnovi del 2027 e casi del comma 5: si risponde No.
+  - Il primo anno del confronto è il 2027.
 
-## Casi di accettazione (`node tests/casi.mjs`, 63 controlli)
+## Casi di accettazione (`node tests/casi.mjs`, 100 controlli)
 
 1. **Bilocale a Vicenza, Zona 2, canone concordato dentro la fascia.** 60 mq calpestabili × 1,10 = 66 mq, classe 51–70. Stabile fino a 14 alloggi, oltre 35 anni, 2 accessori: 4 punti, subfascia medio.
    - All. 2, p. 54, Zona 2, medio, 51–70 mq: **292–359 €/mese**.
@@ -82,6 +86,11 @@ L'intestazione del protocollo della provincia diverge dall'Accordo su Cartiglian
 3. **Vendita con plusvalenza tassata e con esenzione.** Valore 220.000 €, provvigione 3,66%, altri costi 1.500 €.
    - Acquisto da 3 anni con costo fiscale di 180.000 €: plusvalenza 40.000 €, sostitutiva 10.400 €, netto **200.048 €** (con IRPEF al 43%: 193.248 €).
    - Successione, abitazione principale o possesso oltre 5 anni: plusvalenza esente, netto **210.448 €**.
+4. **Contratto stipulato nel 2027**, con i dati del caso 1.
+   - 5%: cedolare 181,50 €, netto annuo **1.899,54 €**; cinque anni 9.497,70 €.
+   - 1% con conduttore sotto i 36 anni: cedolare 36,30 €, netto annuo **2.044,74 €**; cinque anni 10.223,70 €.
+   - Dieci anni, 5% fino al 2031 e 10% dal 2032: **18.087,90 €** (1% e poi 10%: 18.813,90 €).
+   - Proroga o rinnovo: resta il 10%, 1.718,04 € l'anno, 8.590,20 € in cinque anni.
 
 Riscontri ulteriori: cinque prove contro il calcolatore online del Comune di Vicenza, entro 0,01 € (si veda E.3 in `verifica/divergenze.md`).
 
@@ -101,6 +110,6 @@ Tutte elencate in `verifica/divergenze.md`. Le principali:
 
 1. **Ogni anno, dopo il 23 aprile (provincia) e dopo l'aggiornamento del Comune (città):** verificare i coefficienti ISTAT con un'organizzazione firmataria e aggiornare `src/dati.js` con fonte e data. Non applicare coefficienti senza una fonte.
 2. **Ogni gennaio:** riverificare il prospetto IMU del Comune di Vicenza, le aliquote della cedolare e le regole del registro e della plusvalenza.
-3. **Legge di bilancio 2027:** dopo la pubblicazione in Gazzetta Ufficiale, verificare l'ambito della cedolare al 5% e all'1% (comuni interessati, data di stipula, età del conduttore). Poi impostare `regime2027.attivo` e aggiungere in pagina la scelta della data di stipula.
+3. **Legge di bilancio 2028:** a fine 2027 verificare se il regime dei contratti stipulati nel 2027 è prorogato. Senza proroga la domanda va tolta o limitata ai contratti già firmati; il confronto parte dal 2027.
 4. **Nuovo Accordo territoriale o nuovo decreto ministeriale:** sostituire le tabelle, aggiornare le fonti e rieseguire i test.
 5. **Dopo ogni modifica:** `node build.mjs`, test, commit. Pubblicazione su GitHack con hash di commit, solo dopo l'approvazione di Marco.

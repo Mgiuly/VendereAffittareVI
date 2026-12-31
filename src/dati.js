@@ -5,7 +5,7 @@ var DATI = {
   verificatoIl: '27/12/2026',
 
   citta: {
-    fonte: 'Accordo territoriale Comune di Vicenza 08/01/2019 (dep. 28/01/2019), All. 2 «Fasce di oscillazione», p. 54 di fonti/Accordo_Territoriale_Vicenza_completo_allegati_2019.pdf; trascrizione dati-fasce-citta-da-allegati.md, riscontrata 90/90 con la tabella del sito del Comune.',
+    fonte: 'Accordo territoriale Comune di Vicenza 08/01/2019 (dep. 28/01/2019), All. 2 "Fasce di oscillazione"; valori riscontrati con la tabella pubblicata dal Comune di Vicenza.',
     classi: ['fino 50 mq', '51–70 mq', '71–100 mq', '101–120 mq', 'oltre 120 mq'],
     limitiClassi: [50, 70, 100, 120],          // classe scelta sulla superficie convenzionale (regola osservata sul calcolatore del Comune)
     // colonne 0–3: canone mensile complessivo in euro; colonna 4: euro/mq al mese
@@ -81,8 +81,8 @@ var DATI = {
     cedolareLibero: 0.21,
     cedolareConcordato: 0.10,
     cedolareFonte: 'Art. 3 c. 2 D.Lgs. 23/2011; art. 9 c. 2-bis DL 47/2014; scheda AdE «Cedolare secca – Che cos\u2019è» e Guida affitti AdE (verifica 27/12/2026).',
-    regime2027: { attivo: false, concordato: 0.05, under36: 0.01,
-      nota: 'Legge di bilancio 2027, nuovo art. 360-quinquies TUIR: approvata alla Camera il 22/12/2026, voto finale del Senato atteso entro il 30/12/2026. Da attivare solo dopo la pubblicazione in Gazzetta Ufficiale.' },
+    regime2027: { attivo: true, concordato: 0.05, under36: 0.01, primoAnno: 2027, ultimoAnno: 2031,   // solo comuni ad alta tensione abitativa: c. 2 rinvia all'art. 203 c. 2, quarto periodo
+      nota: 'Legge 30 dicembre 2026, n. 242 (legge di bilancio 2027, Gazzetta Ufficiale n. 302 del 30/12/2026), art. 1 c. 23, nuovo art. 360-quinquies TUIR: per i contratti a canone concordato stipulati nel 2027 la cedolare è ridotta al 5% sui canoni dovuti dal 1° gennaio 2027 al 31 dicembre 2031, e all\'1% se alla stipula il conduttore ha meno di 36 anni. Non si applica a proroghe e rinnovi del 2027 né ai casi di interruzione anticipata previsti dal comma 5.' },
     forfaitIrpef: 0.95,
     riduzioneAta: 0.30,          // art. 8 L. 431/1998: reddito IRPEF e base del registro, solo comuni ad alta tensione abitativa
     registro: 0.02, registroMinimo: 67, quotaLocatore: 0.5,

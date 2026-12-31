@@ -74,7 +74,19 @@
     $('h-emerg').textContent = 'Fonte: ' + D.emergenzaFonte + ' Attivo porta la cedolare del concordato dal 21% al 10%; non dà gli sconti del 30% su IRPEF e registro, riservati ai comuni ad alta tensione abitativa. Spegnilo per tornare al 21%.';
     if (citta) { setDef('imu-l', D.fisco.imuVicenza.libero); setDef('imu-c', D.fisco.imuVicenza.concordato); $('h-imu').textContent = 'Valori 2026 del Comune di Vicenza, modificabili. Il concordato è poi ridotto al 75% per legge.'; }
     else { clearDef('imu-l'); clearDef('imu-c'); $('h-imu').textContent = 'Inserisci le aliquote del tuo Comune. Il concordato è poi ridotto al 75% per legge.'; }
+    sync2027();
   }
+  // Contratto stipulato nel 2027: 5% e 1% solo nei comuni ad alta tensione abitativa
+  function sync2027() {
+    var citta = $('area').value === 'citta', c = $('comune').value, ata = M.statoComune(citta ? 'citta' : 'provincia', c).ata;
+    document.querySelectorAll('input[name=stipula2027]').forEach(function (r) { r.disabled = !ata; if (!ata) r.checked = r.value === 'no'; });
+    $('w-under36').hidden = radio('stipula2027') !== 'si';
+    $('h-2027').textContent = !citta && !c ? 'Scegli prima il comune.'
+      : ata ? 'Per i contratti firmati nel 2027 la cedolare scende al 5% sui canoni fino al 2031, all’1% con inquilino sotto i 36 anni. Proroghe e rinnovi di contratti firmati prima non rientrano, e nemmeno i casi di interruzione anticipata di un contratto precedente (art. 360-quinquies, comma 5): in questi casi rispondi No.'
+      : 'Nel tuo comune il 5% e l’1% non valgono: spettano solo nei comuni ad alta tensione abitativa, cioè Vicenza città e Arzignano.';
+  }
+  function radio(nome) { return document.querySelector('input[name=' + nome + ']:checked').value; }
+  document.querySelectorAll('input[name=stipula2027]').forEach(function (r) { r.addEventListener('change', sync2027); });
   function setDef(id, v) { var e = $(id); if (!e.dataset.touched) e.value = Number(v).toFixed(2); }
   function clearDef(id) { var e = $(id); if (!e.dataset.touched) e.value = ''; }
   ['imu-l', 'imu-c'].forEach(function (id) { $(id).addEventListener('input', function () { this.dataset.touched = '1'; }); });
@@ -147,9 +159,11 @@
     var st = M.statoComune(q.area, q.comune, $('emerg').checked);
     var comuni = { mesiSfitto: n('sfitto'), rendita: n('rendita'), condominio: n('cond'), manutenzione: n('man'), assicurazione: n('ass'), irpefMarginale: n('irpef'), ata: st.ata };
     var pl = Object.assign({}, comuni, { canoneMensile: n('cl'), aliquotaImu: n('imu-l'), tassazione: $('tax-l').value });
-    var pc = Object.assign({}, comuni, { canoneMensile: cc, aliquotaImu: n('imu-c'), cedolare10: st.cedolareConcordato10, tassazione: $('tax-c').value });
+    var pc = Object.assign({}, comuni, { canoneMensile: cc, aliquotaImu: n('imu-c'), cedolare10: st.cedolareConcordato10, tassazione: $('tax-c').value, stipula2027: radio('stipula2027') === 'si', under36: radio('stipula2027') === 'si' && radio('under36') === 'si' });
+    var R27 = D.fisco.regime2027, s27 = R27.attivo && pc.stipula2027 && st.ata;
     var aL = M.annoAffitto(Object.assign({ regime: 'libero', primoAnno: false }, pl));
-    var aC = M.annoAffitto(Object.assign({ regime: 'concordato', primoAnno: false }, pc));
+    var aC = M.annoAffitto(Object.assign({ regime: 'concordato', primoAnno: false, anno: R27.primoAnno }, pc));
+    var aC32 = M.annoAffitto(Object.assign({ regime: 'concordato', primoAnno: false, anno: R27.ultimoAnno + 1 }, pc));
     var v = M.vendita({ valore: n('val'), provvigionePct: n('prov'), altriCosti: n('altri'), provenienza: $('pro').value, anniPossesso: n('anni'), abitazionePrincipale: $('ap').checked, costoFiscale: n('costo'), irpefMarginale: n('irpef') });
     var nettoV = $('tax-v').value === 'irpef' ? v.nettoIrpef : v.nettoSostitutiva;
     var fuori = chk.stato === 'fuori';
@@ -189,7 +203,7 @@
     h.push(riga('Costi ricorrenti', eur(aL.costi), eur(aL.costi), eur(aC.costi), eur(aC.costi)));
     h.push(riga('Netto annuo', eur(aL.cedolare.netto), eur(aL.irpef.netto), fuori ? '—' : eur(aC.cedolare.netto), fuori ? '—' : eur(aC.irpef.netto), 'strong'));
     h.push(riga('Rendimento netto sul valore di vendita', rend(aL.cedolare.netto), rend(aL.irpef.netto), fuori ? '—' : rend(aC.cedolare.netto), fuori ? '—' : rend(aC.irpef.netto)));
-    h.push('</tbody></table></div><p class="sheet-note">Cedolare concordato: ' + esc(st.motivo) + '. Con la cedolare il canone non si aggiorna all’ISTAT per la durata dell’opzione.</p>');
+    h.push('</tbody></table></div><p class="sheet-note">Cedolare concordato: ' + esc(st.motivo) + '.' + (s27 ? ' Contratto stipulato nel 2027: aliquota del ' + pct(aC.cedolare.aliquota * 100) + ' sui canoni dovuti dal 2027 al 2031, poi del ' + pct(aC32.cedolare.aliquota * 100) + '. La tabella mostra un anno fino al 2031' + (fuori ? '' : '; dal 2032 il netto annuo con cedolare è ' + eur(aC32.cedolare.netto)) + '. Il primo anno del confronto è il 2027.' : '') + ' Con la cedolare il canone non si aggiorna all’ISTAT per la durata dell’opzione.</p>');
 
     // 3. vendita
     h.push('<h3 class="res-sub">Vendita: netto una tantum</h3><div class="tbl-wrap"><table><tbody>');
@@ -210,7 +224,7 @@
       'Subfascia: ' + D.punteggio.fonte,
       'Plusvalenza: ' + D.fisco.plusvalenzaFonte,
       'IRPEF: aliquota marginale indicata dall’utente, applicata al reddito (95% del canone, ridotto di un ulteriore 30% solo per il concordato nei comuni ad alta tensione abitativa) o alla rendita rivalutata, se maggiore.',
-      D.fisco.regime2027.nota + ' Le aliquote del 5% e dell’1% non sono applicate.',
+      R27.nota + (s27 ? '' : ' Le aliquote del 5% e dell’1% non sono applicate.'),
       'Parametri verificati il ' + D.verificatoIl + '.' ].forEach(function (t) { h.push('<li>' + esc(t) + '</li>'); });
     h.push('</ul>');
     h.push('<div class="actions"><a class="btn btn-primary" id="btn-contatto" href="https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata" target="_top" rel="noopener">Chiedi una valutazione riservata</a><a class="btn btn-secondary" id="btn-whatsapp" href="https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABVendere%20o%20affittare%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne." target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');

@@ -129,6 +129,15 @@ var Motore = (function () {
     return { ata: ata, cedolareConcordato10: ata || !!emergenza, motivo: ata ? 'alta tensione abitativa (CIPE)' : (emergenza ? 'stato di emergenza 2010 (interruttore attivo)' : 'nessuna agevolazione di cedolare') };
   }
 
+  /* Aliquota della cedolare del concordato per l'anno di calendario del canone.
+     Contratto stipulato nel 2027 in un comune ad alta tensione abitativa: 5% o 1% sui canoni 2027–2031,
+     compreso il primo rinnovo. Senza la scelta, dopo il 2031 e per proroghe e rinnovi: regola ordinaria. */
+  function aliquotaConcordato(q) {
+    var F = D.fisco, R = F.regime2027;
+    if (R.attivo && q.stipula2027 && q.ata && q.anno >= R.primoAnno && q.anno <= R.ultimoAnno) return q.under36 ? R.under36 : R.concordato;
+    return q.cedolare10 ? F.cedolareConcordato : F.cedolareLibero;
+  }
+
   /* Un anno di affitto. regime: 'libero' | 'concordato'. Restituisce entrambe le tassazioni. */
   function annoAffitto(q) {
     var F = D.fisco, mesi = Math.max(0, Math.min(12, 12 - (Number(q.mesiSfitto) || 0)));
@@ -140,7 +149,7 @@ var Motore = (function () {
     var imu = baseImu * aliq * (conc ? F.riduzioneImuConcordato : 1);
     var costi = num(q.condominio) + num(q.manutenzione) + num(q.assicurazione);
     // cedolare
-    var rateCed = conc ? (q.cedolare10 ? F.cedolareConcordato : F.cedolareLibero) : F.cedolareLibero;
+    var rateCed = conc ? aliquotaConcordato(q) : F.cedolareLibero;
     var cedolare = Math.max(incassato, renditaRiv) * rateCed;
     // IRPEF ordinaria
     var redditoIrpef = Math.max(incassato * F.forfaitIrpef * (conc && ata ? 1 - F.riduzioneAta : 1), renditaRiv);
@@ -170,13 +179,14 @@ var Motore = (function () {
              nettoSostitutiva: r2(v - costiTx - sost), nettoIrpef: r2(v - costiTx - irp) };
   }
 
-  /* Confronto su orizzonte: primo anno con minimo del registro, anni successivi senza. */
+  /* Confronto su orizzonte: primo anno con minimo del registro, anni successivi senza.
+     Con il contratto stipulato nel 2027 il primo anno del confronto è il 2027. */
   function confronto(q) {
     var anni = q.anni === 10 ? 10 : 5, serie = { libero: [], concordato: [] }, tot = { libero: 0, concordato: 0 };
     ['libero', 'concordato'].forEach(function (via) {
       var p = q[via]; if (!p) return;
       for (var i = 1; i <= anni; i++) {
-        var a = annoAffitto(Object.assign({}, p, { regime: via, primoAnno: i === 1 }));
+        var a = annoAffitto(Object.assign({}, p, { regime: via, primoAnno: i === 1, anno: D.fisco.regime2027.primoAnno + i - 1 }));
         var n = p.tassazione === 'irpef' ? a.irpef.netto : a.cedolare.netto;
         tot[via] = r2(tot[via] + n); serie[via].push(tot[via]);
       }
@@ -186,7 +196,9 @@ var Motore = (function () {
       var s = serie[via]; pareggio[via] = null;
       for (var i = 0; i < s.length; i++) if (s[i] >= q.nettoVendita) { pareggio[via] = i + 1; break; }
       if (pareggio[via] === null && s.length) {
-        var annuo = s.length > 1 ? s[s.length - 1] - s[s.length - 2] : s[0];
+        var annuo = s.length > 1 ? s[s.length - 1] - s[s.length - 2] : s[0], p = q[via];
+        // oltre l'orizzonte il 5% e l'1% non valgono più: la stima usa il netto annuo a regola ordinaria
+        if (via === 'concordato' && p.stipula2027 && p.tassazione !== 'irpef') annuo = annoAffitto(Object.assign({}, p, { regime: via, anno: D.fisco.regime2027.ultimoAnno + 1 })).cedolare.netto;
         pareggio[via] = annuo > 0 ? { oltre: true, stima: Math.ceil(s.length + (q.nettoVendita - s[s.length - 1]) / annuo) } : { mai: true };
       }
     });
@@ -195,6 +207,6 @@ var Motore = (function () {
 
   return { superficie: superficie, punteggio: punteggio, classeCitta: classeCitta, maggiorazione: maggiorazione,
            zonaProvincia: zonaProvincia, zonaDaIndirizzo: zonaDaIndirizzo, elencoVie: elencoVie, fascia: fascia, controlloFascia: controlloFascia, statoComune: statoComune,
-           annoAffitto: annoAffitto, vendita: vendita, confronto: confronto, r2: r2 };
+           aliquotaConcordato: aliquotaConcordato, annoAffitto: annoAffitto, vendita: vendita, confronto: confronto, r2: r2 };
 })();
 if (typeof module !== 'undefined') module.exports = Motore;

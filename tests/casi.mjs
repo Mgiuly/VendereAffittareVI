@@ -65,4 +65,26 @@ v = M.vendita(Object.assign({ provenienza: 'acquisto', anniPossesso: 6, costoFis
 const cf = M.confronto({ anni: 5, nettoVendita: 10000, concordato: Object.assign({ cedolare10: true, tassazione: 'cedolare' }, base2) });
 eq('Cumulato 5 anni', cf.totali.concordato, 4249.08 * 5, 0.02); is('Pareggio 3° anno', cf.pareggio.concordato, 3);
 
+// --- Contratto stipulato nel 2027 (art. 360-quinquies TUIR, L. 242/2026) ---
+// Dati del caso 1. A mano: incassato 330 × 11 = 3.630; prima della cedolare 3.630 − 498,96 (IMU) − 1.050 = 2.081,04.
+// 10%: 363,00 → 1.718,04. 5%: 181,50 → 1.899,54. 1%: 36,30 → 2.044,74.
+const c1 = { canoneMensile: 330, mesiSfitto: 1, rendita: 600, aliquotaImu: 0.66, condominio: 600, manutenzione: 300, assicurazione: 150, irpefMarginale: 35, ata: true, cedolare10: true, tassazione: 'cedolare' };
+const riga = (nome, q, anno, aliq, imposta, netto) => { const x = M.annoAffitto(Object.assign({ regime: 'concordato', anno }, c1, q)); is(nome + ' aliquota', x.cedolare.aliquota, aliq); eq(nome + ' imposta', x.cedolare.imposta, imposta); eq(nome + ' netto', x.cedolare.netto, netto); };
+const tot = (nome, q, anni, atteso) => { const x = M.confronto({ anni, nettoVendita: 1e6, concordato: Object.assign({}, c1, q) }); eq(nome, x.totali.concordato, atteso); return x; };
+const s27 = { stipula2027: true }, u36 = { stipula2027: true, under36: true };
+riga('A 2027', s27, 2027, 0.05, 181.5, 1899.54); riga('A 2031', s27, 2031, 0.05, 181.5, 1899.54); tot('A cinque anni 5%', s27, 5, 9497.70);
+riga('B under 36', u36, 2027, 0.01, 36.3, 2044.74); tot('B cinque anni 1%', u36, 5, 10223.70);
+riga('C 2032', s27, 2032, 0.10, 363, 1718.04); riga('C under 36, 2032', u36, 2032, 0.10, 363, 1718.04);
+let x = tot('C dieci anni 5% poi 10%', s27, 10, 18087.90); eq('C quinto anno', x.serie.concordato[4], 9497.70); eq('C sesto anno', x.serie.concordato[5], 11215.74);
+tot('C dieci anni 1% poi 10%', u36, 10, 18813.90);
+// Proroga o rinnovo nel 2027 di un contratto precedente: si risponde No, resta il 10%.
+riga('D proroga', { stipula2027: false }, 2027, 0.10, 363, 1718.04); tot('D proroga, cinque anni', { stipula2027: false }, 5, 8590.20); tot('D proroga, dieci anni', { stipula2027: false }, 10, 17180.40);
+riga('D under 36 senza stipula 2027', { under36: true }, 2027, 0.10, 363, 1718.04);
+// Solo comuni ad alta tensione abitativa: con l'emergenza 2010 resta il 10%, senza il 21%.
+riga('E emergenza 2010', { stipula2027: true, under36: true, ata: false }, 2027, 0.10, 363, 1718.04);
+riga('E senza agevolazione', { stipula2027: true, ata: false, cedolare10: false }, 2027, 0.21, 762.3, 1318.74);
+// Pareggio oltre l'orizzonte: dal 2032 il netto annuo è quello al 10%. 9.497,70 + 1.718,04 × 7 = 21.523,98 → 12 anni.
+is('F pareggio stimato al 10%', M.confronto({ anni: 5, nettoVendita: 21500, concordato: Object.assign({}, c1, s27) }).pareggio.concordato.stima, 12);
+is('F IRPEF invariata', M.confronto({ anni: 5, nettoVendita: 21500, concordato: Object.assign({}, c1, s27, { tassazione: 'irpef' }) }).totali.concordato, M.confronto({ anni: 5, nettoVendita: 21500, concordato: Object.assign({}, c1, { tassazione: 'irpef' }) }).totali.concordato);
+
 console.log(`casi: ${ok} superati, ${ko} falliti`); process.exit(ko ? 1 : 0);
